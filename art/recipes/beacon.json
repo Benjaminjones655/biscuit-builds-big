@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. Create individual modular tower sections of a red and cream LIGHTHOUSE for a stacking game. Flat front view, NO perspective. Do NOT draw entire buildings, only the specified individual part on each separate tile. Row 1: (1) low rocky island platform of warm brown rocks with flat grassy top. (2) cream trapezoid lighthouse base with one large ornate red arched single door with round window. Base only, flat top. (3) LOWER middle section of a lighthouse, solid RED painted stone wall with one tiny blue round window, slightly wider at bottom and narrower at top, flat top AND flat bottom. Row 2: (1) same section but IVORY white painted stone wall with a tiny blue round window, flat base and top. (2) just a black and gold lighthouse balcony with railing, flat horizontal. (3) just the glass lens chamber with gold lighthouse Fresnel lantern glowing in glass room with metal frame and flat top, no roof, no stand. Row three: (1) just a red dome lighthouse roof with a little brass finial, low and wide. (2) a horizontal broad triangular shaft of pale golden light, narrow point at left, widening toward right. (3) tiny white seagull flying toward the right, wings spread in side view. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/light.png",
+    "art/web/station.png",
+    "art/web/airport.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "beacon.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "riprap",
+    "beaconDoor",
+    "redCourse",
+    "ivoryCourse",
+    "balustrade",
+    "lantern",
+    "beaconCap",
+    "lightRay",
+    "gull"
+  ],
+  "height": {
+    "riprap": 70,
+    "beaconDoor": 124,
+    "redCourse": 105,
+    "ivoryCourse": 105,
+    "balustrade": 64,
+    "lantern": 122,
+    "beaconCap": 70,
+    "lightRay": 118,
+    "gull": 60
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "riprap",
+    "beaconDoor",
+    "redCourse",
+    "ivoryCourse",
+    "balustrade",
+    "lantern",
+    "beaconCap",
+    "lightRay",
+    "gull"
+  ],
+  "min_area": 90
+}

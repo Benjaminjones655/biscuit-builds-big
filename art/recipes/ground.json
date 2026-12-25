@@ -1,0 +1,43 @@
+{
+  "prompt": "Pixel art sprite sheet, evenly spaced rectangular grid of EXACTLY 2 columns and 4 rows, 8 separate game sprites, one centered in each cell. Square canvas. Use ONLY right column of reference board for style and character design. Keep that warm golden palette, charming character expressions, machine details, slightly bolder dark plum outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Row 1: one perfect rectangular chocolate soil tile 1.45x as wide as tall with thick bright grassy green turf on top, square corners, few pebbles; identical tile only dirt, no grass. Both entirely filled, no perspective.\nRow 2: one little rounded heap of dirt; one perfectly rectangular front elevation light grey smooth concrete construction block 1.45x as wide as tall with bolts and highlights, no perspective.\nRow 3: long thin horizontal orange yellow steel trough chute with rivets 6x as wide as tall; single thick VERTICAL stream of pale grey wet concrete.\nRow 4: small mole with grey fur and glasses, orange hardhat holding a long rake, side view; cloud of tan dust. Every sprite isolated, NO contact with adjacent cells, all completely visible with generous gaps. Background is flat solid MAGENTA #ff00ff everywhere including negative spaces and holes. No shadows, captions, grid lines, scene, decoration or border.",
+  "sheet": "ground.png",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "cols": 2,
+  "rows": 4,
+  "names": [
+    "turf",
+    "earthblock",
+    "soil",
+    "concrete",
+    "chute",
+    "flow",
+    "raker",
+    "puff"
+  ],
+  "height": {
+    "turf": 67,
+    "earthblock": 67,
+    "soil": 38,
+    "concrete": 67,
+    "chute": 34,
+    "flow": 58,
+    "raker": 67,
+    "puff": 41
+  },
+  "flat": [
+    "turf",
+    "earthblock",
+    "concrete",
+    "chute",
+    "flow"
+  ],
+  "plain": [],
+  "colors": 36,
+  "tol": 125,
+  "specks": 2,
+  "filter": "area",
+  "hole_area": 40
+}

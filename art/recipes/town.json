@@ -1,0 +1,13 @@
+{
+  "prompt": "Use ONLY RIGHT COLUMN of style board. Match its detailed shading, highlights, warm rich gold and terracotta palette and very slightly bolder chocolate plum pixel outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Paint ONE single full bleed 3:2 landscape game screen 1536x1024. The first picture is the exact layout: copy its bands and boxes in the same places. Inside the outlined boxes paint only plain ground. Use the second picture only for style. REMOVE white lines. Warm sunny green town map from above, tiny distant Tuscan hills, turquoise sky and vanilla clouds in top 12%. Six empty neat grassy meadow plots three wide two deep, separated by skinny golden walking paths. Small detailed trees and hedges at extreme edges, clusters of tiny yellow and white flowers. No buildings, no people, no interface elements.",
+  "refs": [
+    "art/src/town-block.png",
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "source": "art/src/town.png",
+  "out": "art/town.png",
+  "width": 720,
+  "height": 480,
+  "filter": "box"
+}

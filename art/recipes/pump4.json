@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. Three columns by three rows. Row 1: (1) SIDE VIEW compact amber-yellow concrete boom pump truck facing left with black tires, safety-striped extended stabilizer feet, pump machinery orange pipes and exposed turntable pivot at rear on top right, NO drum, NO raised boom because attached separately, no driver. (2) A separate straight thin LONG HORIZONTAL orange hydraulic boom segment like a bar with a shiny metal silvery delivery pipe clipped along its underside, six times wider than tall. (3) One round yellow orange heavy swivel pin joint as seen from the side, circular with steel bolt in middle. Row 2: (1) a single straight dangling vertical black rubber concrete end hose with silver clamps and nozzle, 4x taller than wide. (2) A large seamless uninterrupted square of cutaway natural warm earthen soil, deeper brown near the base, little pebbles, a few roots, no borders no grass NO tile lines. (3) horizontal thin strip of meadow grass with little green blades on the top ONLY, no dirt, no rocks. Row 3: (1) One vertical narrow stream of pale grey wet cement pouring down straight, bubbly pearly highlights, no container, no puddle, 4 times taller than wide. (2) A horizontal crane loading shelf, golden rail across top with diagonal black safety stripes and triangular steel support bracket beneath attached at RIGHT, no objects on it. (3) a big red round REMOVE button with a clear bold horizontal white minus sign in the middle. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/cement.png",
+    "art/web/dirt.png",
+    "art/web/slab.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "pump4.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "pump",
+    "pumpArm",
+    "hinge",
+    "nozzle",
+    "soilBank",
+    "greenSod",
+    "wetMix",
+    "rack",
+    "discard"
+  ],
+  "height": {
+    "pump": 98,
+    "pumpArm": 40,
+    "hinge": 48,
+    "nozzle": 88,
+    "soilBank": 300,
+    "greenSod": 36,
+    "wetMix": 100,
+    "rack": 70,
+    "discard": 62
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "pump",
+    "pumpArm",
+    "hinge",
+    "nozzle",
+    "soilBank",
+    "greenSod",
+    "wetMix",
+    "rack",
+    "discard"
+  ],
+  "min_area": 90
+}

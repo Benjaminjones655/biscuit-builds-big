@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint ONE single full bleed 3:2 landscape game screen 1536x1024. The first picture is the exact layout: copy its bands and boxes in the same places. Inside the outlined boxes paint only plain ground. Use the second picture only for style. REMOVE all white guides and do not draw boxes, frames or dividing lines. Use the RIGHT COLUMN ONLY of the four-panel style reference: warm sunny detailed terracotta and amber palette with slightly bolder dark plum outlines and clear bold pixel clusters. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Entire image is flat dark marine blue architectural blueprint paper with a regular fine faint small sky-blue square grid, gently curled parchment roll on far left and far right edges. Plain empty drawing area. No markings, no drawings or objects. No UI, no symbols or labels, no split screens.",
+  "model": "OpenAI built-in imagegen",
+  "refs": [
+    "art/src/plan-block.png",
+    "art/style/directions.png"
+  ],
+  "out": "art/plan.png",
+  "width": 720,
+  "height": 480,
+  "source": "art/src/plan.png",
+  "filter": "box"
+}

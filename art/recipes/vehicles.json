@@ -1,0 +1,40 @@
+{
+  "prompt": "Pixel art sprite sheet, evenly spaced rectangular grid of EXACTLY 2 columns and 3 rows, 6 separate game sprites, one centered in each cell. Square canvas. Use ONLY right column of reference board for style and character design. Keep that warm golden palette, charming character expressions, machine details, slightly bolder dark plum outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. All the same scale as bottom right reference, all facing LEFT strict side elevation.\nRow 1: one yellow tracked excavator with smiling round beaver in yellow hardhat, arm in neutral driving position bucket facing down; identical excavator with arm scooping down curled into ground at the front, bucket filled with dirt.\nRow 2: identical excavator with arm raised high tipping the dirt-filled bucket; orange dump truck with open EMPTY flat bed at rear, tiny mole in glasses orange helmet in cab.\nRow 3: golden concrete mixer truck with cream and orange striped rotating drum and chute, beaver in cab; cheerful turquoise delivery flatbed truck with wooden bed with grey mole driver. No ground below any vehicle. Every sprite isolated, NO contact with adjacent cells, all completely visible with generous gaps. Background is flat solid MAGENTA #ff00ff everywhere including negative spaces and holes. No shadows, captions, grid lines, scene, decoration or border.",
+  "sheet": "vehicles.png",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "cols": 2,
+  "rows": 3,
+  "names": [
+    "digger",
+    "scoop",
+    "raised",
+    "dirtTruck",
+    "mixer",
+    "truck"
+  ],
+  "height": {
+    "digger": 192,
+    "scoop": 125,
+    "raised": 132,
+    "dirtTruck": 103,
+    "mixer": 120,
+    "truck": 106
+  },
+  "flat": [
+    "truck",
+    "dirtTruck",
+    "mixer",
+    "digger",
+    "raised",
+    "scoop"
+  ],
+  "plain": [],
+  "colors": 36,
+  "tol": 125,
+  "specks": 2,
+  "filter": "area",
+  "hole_area": 40
+}

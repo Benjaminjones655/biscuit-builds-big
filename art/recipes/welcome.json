@@ -1,0 +1,47 @@
+{
+  "prompt": "Production pixel art sprite sheet, EVEN RECTANGULAR GRID EXACTLY 3 columns and 4 rows, 12 separate sprites, one centered in each cell. Portrait orientation. Use ONLY RIGHT COLUMN of style board. Match its detailed shading, highlights, warm rich gold and terracotta palette and very slightly bolder chocolate plum pixel outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. Only requested letters, nothing scary. ROW 1: big compact two line title logo lettering exactly “Biscuit Builds Big” in yellow and cream outlined chocolate brown; closed brass padlock with large keyhole; round royal blue gamepad button with single white B.\nROW 2: big green arrow pointing RIGHT white glints and dark green edging; bold bright green check mark; one empty wide cream white rounded speech bubble with a small tail bottom left, thick brown outline, about twice as wide as tall.\nROW 3: construction site miniature diorama with tower crane, traffic cone and dirt; red handled shopping basket; dark steel digger scoop full of dirt.\nROW 4: full body large expressive cute white mallard DUCK with yellow feet in blue mayor sash and navy top hat, facing right with wide open quacking orange bill; full body smiling beaver builder from reference yellow hardhat and orange overalls, giving big thumbs up facing left; bundle unrolled wide blue architectural plans, cream curled edges. Every sprite isolated, NO contact with adjacent cells, all completely visible with generous gaps. Background is flat solid MAGENTA #ff00ff everywhere including negative spaces and holes. No cast shadows, captions, grid lines, scene, decoration or border.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "welcome.png",
+  "cols": 3,
+  "rows": 4,
+  "names": [
+    "logo",
+    "lock",
+    "back",
+    "forward",
+    "tick",
+    "balloon",
+    "site",
+    "basket",
+    "scoopIcon",
+    "mayor",
+    "hero",
+    "plans"
+  ],
+  "height": {
+    "logo": 166,
+    "lock": 58,
+    "back": 55,
+    "forward": 82,
+    "tick": 53,
+    "balloon": 225,
+    "site": 132,
+    "basket": 74,
+    "scoopIcon": 55,
+    "mayor": 236,
+    "hero": 235,
+    "plans": 120
+  },
+  "colors": 55,
+  "tol": 125,
+  "specks": 2,
+  "flat": [
+    "balloon",
+    "lock"
+  ],
+  "filter": "area",
+  "hole_area": 40
+}

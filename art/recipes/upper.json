@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint ONE single full bleed 3:2 landscape game screen 1536x1024. The first picture is the exact layout: copy its bands and boxes in the same places. Inside the outlined boxes paint only plain ground. Use the second picture only for style. REMOVE all white guides and do not draw boxes, frames or dividing lines. Use the RIGHT COLUMN ONLY of the four-panel style reference: warm sunny detailed terracotta and amber palette with slightly bolder dark plum outlines and clear bold pixel clusters. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Strict side view. EMPTY site ready for tower crane sprites that will be added later. A few little cream clouds in mint sky, far away Italian hilltop town with tiny red roofs and a clocktower far LEFT, sage hills. Open green meadow completely plain behind play area. Bottom 10% flat industrial light grey concrete slab with bolts, side cross section. Thin grassy dirt side walls only at extreme sides. Absolutely NO machines, cranes, objects, people, animals, buildings in foreground, no white marks. This view is higher up, sky takes up more of frame and village now on far RIGHT. No UI, no symbols or labels, no split screens.",
+  "model": "OpenAI built-in imagegen",
+  "refs": [
+    "art/src/upper-block.png",
+    "art/style/directions.png"
+  ],
+  "out": "art/upper.png",
+  "width": 720,
+  "height": 480,
+  "source": "art/src/upper.png",
+  "filter": "box"
+}

@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. Animation frames in ROWS. Keep the exact same size and feet baseline for every character between frames. Each row is ONE animation showing distinct arm poses, no body bob. All standing on their feet in same spot. First row the smiling beaver in yellow safety helmet and orange overalls facing right, frame 1 two hands spread apart ready to clap, frame 2 palms TOUCHING together in applause in front of chest with eyes closed, frame 3 both arms lifted high to cheer laughing. Second row the smiling white duck mayor facing left in blue suit with top hat on head, NO PAPER. Frame 1 wings wide welcoming, frame 2 wings meeting in front of chest clapping, frame 3 tipping his top hat with one wing holding it overhead, big laugh. Third row three successive frames of the same tiny MOLE BAND trio in the same positions as reference playing drum trumpet cymbals, frame 1 drumsticks raised & cymbals separated, frame 2 sticks strike & cymbals touching, frame 3 sticks spread and trumpet tilted high. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/hero.png",
+    "art/web/duckWalk-3.png",
+    "art/web/band.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "applause.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "clapB0",
+    "clapB1",
+    "clapB2",
+    "clapD0",
+    "clapD1",
+    "clapD2",
+    "playM0",
+    "playM1",
+    "playM2"
+  ],
+  "height": {
+    "clapB0": 170,
+    "clapB1": 170,
+    "clapB2": 170,
+    "clapD0": 160,
+    "clapD1": 160,
+    "clapD2": 160,
+    "playM0": 105,
+    "playM1": 105,
+    "playM2": 105
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "clapB0",
+    "clapB1",
+    "clapB2",
+    "clapD0",
+    "clapD1",
+    "clapD2",
+    "playM0",
+    "playM1",
+    "playM2"
+  ],
+  "min_area": 90
+}

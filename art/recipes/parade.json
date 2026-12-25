@@ -1,0 +1,30 @@
+{
+  "prompt": "High-definition production sprite sheet in a perfectly EVEN 2 columns by 4 rows grid of 8 isolated sprites with identical cell sizes. One per cell. Use ONLY RIGHT half of reference for shading and character design. Warm honey and ochre palette, soft detailed hand-painted 16-bit look, clean fine dark chocolate outlines, detailed highlights. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Consistent character animation frames. 2 columns and 4 rows. White duck MAYOR wears a navy top hat and blue sash, bright orange feet, facing LEFT. Smiling, HAPPILY carrying a small rolled blue architectural plan with both wings. Full body same size and outfit. \nRow 1: Duck walking left, left foot extended far forward, right foot back; same Duck stepping left with feet passing and one raised.\nRow 2: Same Duck striding with RIGHT foot forward left foot behind; same duck standing with feet flat smiling with closed happy eyes holding the plan.\nRow 3: full body smiling beaver construction worker with big flat tail orange overalls and yellow hardhat facing RIGHT, hugging a pink piggy bank with both arms; same beaver still holding pink piggy bank looking up joyfully.\nRow 4: tiny brown mole welder with orange hardhat and dark welding visor holding welding torch running facing RIGHT with feet extended; identical mole running facing RIGHT with feet together. Every sprite fully visible with generous separation. Neutral uniform flat pure MAGENTA #ff00ff fills the background and all empty spaces and holes. No grid, no shadows on background, captions, scenery, or border.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "parade.png",
+  "cols": 2,
+  "rows": 4,
+  "names": [
+    "duckWalk-0",
+    "duckWalk-1",
+    "duckWalk-2",
+    "duckWalk-3",
+    "banker-0",
+    "banker-1",
+    "moleWalk-0",
+    "moleWalk-1"
+  ],
+  "height": {
+    "duckWalk": 189,
+    "banker": 196,
+    "moleWalk": 68
+  },
+  "colors": 64,
+  "tol": 128,
+  "hole_area": 40,
+  "flat": [],
+  "filter": "area"
+}

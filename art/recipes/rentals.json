@@ -1,0 +1,39 @@
+{
+  "prompt": "High-definition production sprite sheet in a perfectly EVEN 3 columns by 3 rows grid of 9 isolated sprites with identical cell sizes. One per cell. Use ONLY RIGHT half of reference for shading and character design. Warm honey and ochre palette, soft detailed hand-painted 16-bit look, clean fine dark chocolate outlines, detailed highlights. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. STRICT SIDE ELEVATION facing RIGHT. All vehicles have clear EMPTY blue windows and EMPTY cabs. No animals or drivers except last row.\nRow 1: yellow bulldozer with broad shiny grey curved dozer blade and black caterpillar treads; golden hydraulic tracked excavator with arched arm and grey scoop; red and gold dump truck with empty box bed.\nRow 2: orange cement mixer truck with striped cream drum; shiny metal wire shopping cart with red handle, empty; standalone large curved shiny grey vertical dozer blade viewed from the side.\nRow 3: short squat yellow bulldozer, side view WITH happy beaver hardhat driver, tracks but no front blade; cheerful helmeted beaver in a yellow cable suspended window washing lift with controls and a blue paint pot; happy small mole driver in red helmet in yellow hardhat holding welding tool, running right. Every sprite fully visible with generous separation. Neutral uniform flat pure MAGENTA #ff00ff fills the background and all empty spaces and holes. No grid, no shadows on background, captions, scenery, or border.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "rentals.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "dozer",
+    "excavator",
+    "tipper",
+    "cement",
+    "cart",
+    "blade",
+    "tractor",
+    "lift",
+    "runner"
+  ],
+  "height": {
+    "dozer": 110,
+    "excavator": 110,
+    "tipper": 98,
+    "cement": 100,
+    "cart": 96,
+    "blade": 61,
+    "tractor": 90,
+    "lift": 125,
+    "runner": 60
+  },
+  "colors": 64,
+  "tol": 128,
+  "hole_area": 40,
+  "flat": [
+    "blade"
+  ],
+  "filter": "area"
+}

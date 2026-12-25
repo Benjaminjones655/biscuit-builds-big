@@ -1,0 +1,45 @@
+{
+  "prompt": "High-definition production sprite sheet in a perfectly EVEN 4 columns by 3 rows grid of 12 isolated sprites with identical cell sizes. One per cell. Use ONLY RIGHT half of reference for shading and character design. Warm honey and ochre palette, soft detailed hand-painted 16-bit look, clean fine dark chocolate outlines, detailed highlights. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. Only requested symbols, nothing scary. A set of perfectly readable isolated warm cream numerals with thick dark chocolate brown outlining and slight amber shadow. Simple bold rounded block font, all same height and very legible when tiny. EXACTLY twelve individual symbols. \nROW ONE: 0, 1, 2, 3\nROW TWO: 4, 5, 6, 7\nROW THREE: 8, 9, multiplication sign ×, plus sign +.\nNo punctuation, comma or background plaques, just these 12 characters. Every sprite fully visible with generous separation. Neutral uniform flat pure MAGENTA #ff00ff fills the background and all empty spaces and holes. No grid, no shadows on background, captions, scenery, or border.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "signs.png",
+  "cols": 4,
+  "rows": 3,
+  "names": [
+    "num0",
+    "num1",
+    "num2",
+    "num3",
+    "num4",
+    "num5",
+    "num6",
+    "num7",
+    "num8",
+    "num9",
+    "times",
+    "plus"
+  ],
+  "height": {
+    "default": 49
+  },
+  "colors": 64,
+  "tol": 128,
+  "hole_area": 40,
+  "flat": [
+    "num0",
+    "num1",
+    "num2",
+    "num3",
+    "num4",
+    "num5",
+    "num6",
+    "num7",
+    "num8",
+    "num9",
+    "times",
+    "plus"
+  ],
+  "filter": "area"
+}

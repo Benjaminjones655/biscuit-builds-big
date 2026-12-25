@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. 3 columns by 3 rows of architectural sprites. All FLAT front elevation, zero perspective. Tiles have crisp square corners. Row 1: (1) SQUARE underground parking bay as reference, dark ceiling fluorescent light overhead, black and yellow striped corners, front view of red car with completely EMPTY black glass windshield NO DRIVER, nobody, NO animals, P sign. (2) SAME SQUARE bay containing a small teal blue empty car, black windshield, headlights, P sign NO driver. (3) rectangular art deco turquoise glass window CLADDING panel, width 2/3 its height, pale cream limestone facade with a narrow gold trim, reflective turquoise glass and glints. Row 2: (1) Grand hotel LOBBY facade cladding panel, precisely twice as big version of the window, VERTICAL rectangle 2:3 ratio with a central pair of majestic glass entry doors below a two storey high arch of golden mullions and glass, cream side pillars. (2) Wider deluxe rectangular cladding tile, 4:3 ratio, double turquoise window with an ornate gold flower balcony and foliage, cream stone edges. (3) Grand rooftop topper with a glistening golden spire on a stepped jade and ivory art deco crown, 3x wider than tall, horizontal flat base. Row 3: (1) a horizontal gold cornice strip. (2) a flat horizontal turquoise-striped decorative band of limestone. (3) a shiny gold diamond emblem on an emerald circle. Each panel must be opaque completely covering what is behind it. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/glass.png",
+    "art/web/carRed.png",
+    "art/web/slab.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "facade4.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "spaceR",
+    "spaceB",
+    "cladding",
+    "foyer",
+    "terrace",
+    "spire",
+    "trimmer",
+    "roofline",
+    "rivet"
+  ],
+  "height": {
+    "spaceR": 120,
+    "spaceB": 120,
+    "cladding": 110,
+    "foyer": 202,
+    "terrace": 110,
+    "spire": 137,
+    "trimmer": 60,
+    "roofline": 72,
+    "rivet": 56
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "spaceR",
+    "spaceB",
+    "cladding",
+    "foyer",
+    "terrace",
+    "spire",
+    "trimmer",
+    "roofline",
+    "rivet"
+  ],
+  "min_area": 90
+}

@@ -1,0 +1,41 @@
+{
+  "v": 2,
+  "id": "parking",
+  "scene": "site",
+  "back": "shop",
+  "beat": 0,
+  "dir": 1,
+  "coins": 10,
+  "bank": 0,
+  "spent": 0,
+  "stock": {
+    "beam": 3,
+    "bay": 5
+  },
+  "work": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "partial": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "x": 2,
+  "hook": "bay",
+  "turn": 0,
+  "floor": 0,
+  "built": [
+    0,
+    1
+  ],
+  "last": "bay",
+  "buys": 0,
+  "moves": 0,
+  "visits": 0
+}

@@ -1,0 +1,48 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. THREE columns by THREE rows. Row 1: (1) Same happy Mayor Duck in blue suit and top hat, full body, facing left with both wings holding a LARGE open flat rectangular blank dark blue blueprint board facing camera in front of his belly, board is wide and completely EMPTY flat navy. (2) Same smiling beaver in yellow hardhat facing right holding oversized shiny open silver gold-handled ceremonial scissors about to cut a ribbon, full body. (3) A trio of little jubilant dark grey mole workers in hard hats, with drums trumpet and cymbals, side by side brass band. Row 2: (1) Long HORIZONTAL uncut bright red satin grand opening ribbon, big scarlet bow dead center, gold edge, NO posts. (2) Same horizontal ribbon cut in the middle, two separate halves fluttering with center gap. (3) One gorgeous big golden sparkling firework burst shaped like star trails fanning in a circle with transparent magenta space between them. Row 3: (1) One sky blue firework burst. (2) One vermilion and gold firework burst. (3) A glorious ornate GOLDEN KEY tilted up toward right with a yellow star emblem at one end.  Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/hero.png",
+    "art/web/duckWalk-3.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "festival4.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "patron",
+    "scissorBeaver",
+    "band",
+    "ribbon",
+    "cutRibbon",
+    "fireGold",
+    "fireBlue",
+    "fireRose",
+    "keyPrize"
+  ],
+  "height": {
+    "patron": 225,
+    "scissorBeaver": 225,
+    "band": 145,
+    "ribbon": 82,
+    "cutRibbon": 82,
+    "fireGold": 130,
+    "fireBlue": 128,
+    "fireRose": 132,
+    "keyPrize": 88
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "patron",
+    "scissorBeaver",
+    "band",
+    "ribbon",
+    "cutRibbon",
+    "fireGold",
+    "fireBlue",
+    "fireRose",
+    "keyPrize"
+  ],
+  "min_area": 90
+}

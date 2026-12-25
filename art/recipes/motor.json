@@ -1,0 +1,49 @@
+{
+  "prompt": "Production pixel art sprite sheet, EVEN RECTANGULAR GRID EXACTLY 3 columns and 4 rows, 12 separate sprites, one centered in each cell. Portrait orientation. Use ONLY RIGHT COLUMN of style board. Match its detailed shading, highlights, warm rich gold and terracotta palette and very slightly bolder chocolate plum pixel outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. ROW 1: isolated upper body only of lemon yellow excavator with large glass cab and smiling beaver hardhat driver facing RIGHT and rear motor housing, flat bottom, NO arm or bucket or wheels or tracks; single side view dark charcoal caterpillar track with golden rollers 4:1 aspect; single separate detached yellow hydraulic excavator boom segment horizontal with circular pin at both ends, straight with silver hydraulic piston on top.\nROW 2: isolated yellow narrower linkage arm of excavator horizontal round bolt ends; single grey steel toothed excavator bucket opening towards left with upper pivot; circular golden steel gear wheel front view with hub and holes.\nROW 3: miniature airport control tower with an airplane; miniature baseball stadium; miniature steam railway station with red train.\nROW 4: miniature red suspension bridge; red and white lighthouse; tiny golden sparks of light. Every sprite isolated, NO contact with adjacent cells, all completely visible with generous gaps. Background is flat solid MAGENTA #ff00ff everywhere including negative spaces and holes. No cast shadows, captions, grid lines, scene, decoration or border.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "motor.png",
+  "cols": 3,
+  "rows": 4,
+  "names": [
+    "cabBody",
+    "crawler",
+    "boom",
+    "link",
+    "bucket",
+    "roller",
+    "airport",
+    "stadium",
+    "station",
+    "bridge",
+    "light",
+    "glints"
+  ],
+  "height": {
+    "cabBody": 67,
+    "crawler": 34,
+    "boom": 24,
+    "link": 19,
+    "bucket": 36,
+    "roller": 19,
+    "airport": 127,
+    "stadium": 125,
+    "station": 122,
+    "bridge": 113,
+    "light": 130,
+    "glints": 55
+  },
+  "colors": 55,
+  "hole_area": 40,
+  "tol": 125,
+  "specks": 2,
+  "flat": [
+    "crawler",
+    "cabBody",
+    "boom",
+    "link"
+  ],
+  "filter": "area"
+}

@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint ONE single full bleed 3:2 landscape game screen 1536x1024. The first picture is the exact layout: copy its bands and boxes in the same places. Inside the outlined boxes paint only plain ground. Use the second picture only for style. REMOVE all white guides and do not draw boxes, frames or dividing lines. Use the RIGHT COLUMN ONLY of the four-panel style reference: warm sunny detailed terracotta and amber palette with slightly bolder dark plum outlines and clear bold pixel clusters. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. Title lettering \"Biscuit Builds Big\", nothing scary. Title screen. Big perfectly legible custom chunky joyous stacked lettering 'Biscuit Builds Big' high in center with buttery golden face and thick dark russet drop shadow, clear against sky. Center foreground an adorable large smiling brown beaver with two front teeth, flat tail, yellow hardhat, reflective orange vest, waving with blue rolled plans, yellow tower crane on right and a small excavator on left. Empty green field, charming distant hill village, mint blue sky, cream clouds. Leave bottom right plain grass. No other letters or words. No UI, no symbols or labels, no split screens.",
+  "model": "OpenAI built-in imagegen",
+  "refs": [
+    "art/src/title-block.png",
+    "art/style/directions.png"
+  ],
+  "out": "art/title.png",
+  "width": 360,
+  "height": 240,
+  "source": "art/src/title.png",
+  "filter": "box"
+}

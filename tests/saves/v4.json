@@ -1,0 +1,54 @@
+{
+  "v": 4,
+  "id": "parking",
+  "scene": "site",
+  "back": "shop",
+  "beat": 0,
+  "dir": 1,
+  "coins": 1,
+  "bank": 0,
+  "spent": 24,
+  "stock": {
+    "steel": 20,
+    "bay": 4,
+    "cross": 0,
+    "glass": 0,
+    "balcony": 0,
+    "door": 0,
+    "crown": 0
+  },
+  "work": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "partial": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "x": 10,
+  "y": 16,
+  "hook": null,
+  "turn": 0,
+  "built": [
+    0,
+    3,
+    4,
+    5,
+    1
+  ],
+  "last": "steel",
+  "visits": 0,
+  "moves": 0,
+  "buys": 0,
+  "review": false,
+  "shopIndex": 0,
+  "span": 2
+}

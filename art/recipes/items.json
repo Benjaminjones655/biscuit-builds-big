@@ -1,0 +1,50 @@
+{
+  "prompt": "Pixel art sprite sheet, evenly spaced rectangular grid of EXACTLY 3 columns and 4 rows, 12 separate game sprites, one centered in each cell. Portrait orientation. Use ONLY right column of reference board for style and character design. Keep that warm golden palette, charming character expressions, machine details, slightly bolder dark plum outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. ROW 1: single large round golden coin with shiny bevel and embossed star; pink ceramic piggybank; plump white goose wearing a tiny black top hat and a blue sash, holding a gold coin.\nROW 2: full body smiling waving round beaver in yellow hard hat with two big teeth orange vest flat tail; tall complete toy skyscraper with glass windows, red steel girders and blue garages at base; wide horizontal EMPTY plain warm dark wood panel with rounded riveted brass rim, dark center, twice as wide as tall.\nROW 3: hollow bright golden yellow square selection frame with big magenta hole no center; single bold yellow arrow pointing left with dark outline; red round action button with a single cream A glyph.\nROW 4: green round play button with ivory right-facing triangle; blue round button with a little ivory house; rolled up blue architectural plans. No words or numbers. Every sprite isolated, NO contact with adjacent cells, all completely visible with generous gaps. Background is flat solid MAGENTA #ff00ff everywhere including negative spaces and holes. No shadows, captions, grid lines, scene, decoration or border.",
+  "sheet": "items.png",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "cols": 3,
+  "rows": 4,
+  "names": [
+    "coin",
+    "pig",
+    "goose",
+    "biscuit",
+    "tower",
+    "panel",
+    "frame",
+    "arrow",
+    "action",
+    "pause-play",
+    "pause-exit",
+    "roll"
+  ],
+  "height": {
+    "coin": 67,
+    "pig": 84,
+    "goose": 115,
+    "biscuit": 134,
+    "tower": 264,
+    "panel": 186,
+    "frame": 170,
+    "arrow": 53,
+    "action": 55,
+    "pause-play": 96,
+    "pause-exit": 96,
+    "roll": 50
+  },
+  "flat": [
+    "panel",
+    "frame",
+    "tower",
+    "arrow"
+  ],
+  "plain": [],
+  "colors": 36,
+  "tol": 125,
+  "specks": 2,
+  "filter": "area",
+  "hole_area": 40
+}

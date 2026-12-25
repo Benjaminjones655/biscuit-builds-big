@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. Flat side elevations only, NO perspective or landscaping. First row 1. Entire red cute steam train locomotive, black chimney, big red wheels, FACING RIGHT, strictly side view locomotive alone. 2. orange red train passenger coach in side view seen straight on with sky blue windows, wheels and couplers. 3. single tall rectangular gray stone block bridge pier with subtle ledge at top and bottom, straight sides like a stack of stone bricks. Row two 1. long thin HORIZONTAL red iron bridge deck with lattice girders underneath roadway. 2. ONE tall thin straight red suspension bridge tower post with golden finial cap. 3. suspension bridge outer cable section isolated (no towers or roadway), large concave curved red cable rising from bottom LEFT to top RIGHT corner of its square, four red vertical suspension wires from curve down to bottom edge. Row three 1. Central long horizontal section of the sagging shallow U-shaped red cable span with equally tall endpoints and many vertical red suspender wires, NO towers NO road. 2. A continuous rectangular block of turquoise blue ocean with wavy surface at top and light ripples in middle, darker blue lower edge, NO objects, fills cell, side view water texture. 3. One tiny cheerful tugboat side view facing right with yellow cabin, red smokestack, red hull. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/station.png",
+    "art/web/bridge.png",
+    "art/web/light.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "crossings.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "loco",
+    "coach",
+    "pier",
+    "roadDeck",
+    "bridgePost",
+    "cableEnd",
+    "cableSpan",
+    "lagoon",
+    "ferry"
+  ],
+  "height": {
+    "loco": 110,
+    "coach": 81,
+    "pier": 134,
+    "roadDeck": 57,
+    "bridgePost": 142,
+    "cableEnd": 130,
+    "cableSpan": 92,
+    "lagoon": 185,
+    "ferry": 88
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "loco",
+    "coach",
+    "pier",
+    "roadDeck",
+    "bridgePost",
+    "cableEnd",
+    "cableSpan",
+    "lagoon",
+    "ferry"
+  ],
+  "min_area": 90
+}

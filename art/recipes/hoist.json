@@ -1,0 +1,58 @@
+{
+  "prompt": "Pixel art sprite sheet, evenly spaced rectangular grid of EXACTLY 3 columns and 4 rows, 12 separate game sprites, one centered in each cell. Portrait orientation. Use ONLY right column of reference board for style and character design. Keep that warm golden palette, charming character expressions, machine details, slightly bolder dark plum outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. ROW 1: Square yellow crane cabin front with smiling beaver driver (buckteeth and yellow hard hat), same as top right of reference, only cab no support; square yellow crane tower mast segment with a single large X-shaped cross brace and open holes; long thin yellow horizontal open lattice crane jib truss 5 times wider than tall.\nROW 2: small amber rectangular pulley trolley with two wheels; one dark curved steel hook with yellow-black striped diamond pulley head; single thin straight VERTICAL charcoal crane rope, no attachments.\nROW 3: one scarlet red steel I-beam exactly FOUR TIMES as wide as tall front elevation with rivets; one square BLUE prefab garage bay with dark inset roller door and bolts same as reference; one cute mole facing left, in orange hardhat wearing dark lowered welding visor kneeling with welding torch. \nROW 4: small bright yellow starburst welding spark; a pure white EMPTY square OUTLINE (magenta hole, thick uniform white stroke with square corners, no shading, no other color); a single short horizontal creamy yellow dash with brown outline as blueprint dotted line unit. Every sprite isolated, NO contact with adjacent cells, all completely visible with generous gaps. Background is flat solid MAGENTA #ff00ff everywhere including negative spaces and holes. No shadows, captions, grid lines, scene, decoration or border.",
+  "sheet": "hoist.png",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "cols": 3,
+  "rows": 4,
+  "names": [
+    "cab",
+    "mast",
+    "truss",
+    "trolley",
+    "hook",
+    "cable",
+    "beam",
+    "bay",
+    "welder",
+    "spark",
+    "wireline",
+    "dash"
+  ],
+  "height": {
+    "cab": 151,
+    "mast": 115,
+    "truss": 43,
+    "trolley": 41,
+    "hook": 55,
+    "cable": 108,
+    "beam": 48,
+    "bay": 96,
+    "welder": 62,
+    "spark": 43,
+    "wireline": 110,
+    "dash": 14
+  },
+  "flat": [
+    "mast",
+    "truss",
+    "trolley",
+    "cable",
+    "beam",
+    "bay",
+    "wireline",
+    "dash",
+    "cab",
+    "hook"
+  ],
+  "plain": [
+    "wireline"
+  ],
+  "colors": 36,
+  "tol": 125,
+  "specks": 2,
+  "filter": "area",
+  "hole_area": 40
+}

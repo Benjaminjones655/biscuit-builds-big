@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint ONE single full bleed 3:2 landscape game screen 1536x1024. The first picture is the exact layout: copy its bands and boxes in the same places. Inside the outlined boxes paint only plain ground. Use the second picture only for style. REMOVE all white guides and do not draw boxes, frames or dividing lines. Use the RIGHT COLUMN ONLY of the four-panel style reference: warm sunny detailed terracotta and amber palette with slightly bolder dark plum outlines and clear bold pixel clusters. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. EMPTY grassy field over rectangular excavation cutaway, side view. Top 42 percent of image: mint morning sky, few cream pixel clouds, distant blue-green hills, tiny red roof village far right, green turf. At exactly 42% from top, a straight horizontal ground line. Below that chocolate soil side walls with stones and grass on top. From 28 to 83 percent of width the vertical-sided excavation has a very quiet muted dusty umber bare back wall with subtle horizontal strata, recessed in shadow, distinct from nearer chocolate side walls. Bottom 12 percent bed of pale rock across width. Absolutely NO machines or cranes, characters, tools, blocks, outlines, grids or objects. Late morning, taller cream colored clouds, only hills in the distance. No UI, no symbols or labels, no split screens.",
+  "model": "OpenAI built-in imagegen",
+  "refs": [
+    "art/src/foundation-block.png",
+    "art/style/directions.png"
+  ],
+  "out": "art/foundation.png",
+  "width": 360,
+  "height": 240,
+  "source": "art/src/foundation.png",
+  "filter": "box"
+}

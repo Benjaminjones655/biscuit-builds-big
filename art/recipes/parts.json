@@ -1,0 +1,56 @@
+{
+  "prompt": "High-definition production sprite sheet in a perfectly EVEN 3 columns by 4 rows grid of 12 isolated sprites with identical cell sizes. One per cell. Use ONLY RIGHT half of reference for shading and character design. Warm honey and ochre palette, soft detailed hand-painted 16-bit look, clean fine dark chocolate outlines, detailed highlights. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Strictly flat orthographic front elevation of modular rectangular building parts (NO perspective), precise square corners flush to edges with dark edges and bright highlights. Strong silhouette readable in miniature. \nRow 1: rectangular open underground parking space 1.75 times wider than tall with little bright red car facing FORWARD and small blue P sign, dark open concrete ceiling lit by white fluorescent strips, yellow and black hazard stripes; same but little turquoise car; horizontal red riveted steel I-beam EXACTLY twice as wide as tall.\nRow 2: a single square pale grey concrete block in front view with corner bolts, grainy highlights; open steel golden yellow X brace seen straight on, 1.25 times wider than tall, space between crossing beams is magenta; single square rich brown earth block with golden pebbles. \nRow 3: shiny turquoise reflective glass window panel 1.25 times wider than tall with golden trim and diagonal light glints; grand glass skyscraper entrance inset with golden revolving door, 1.25 times wider than tall; same turquoise window with tiny ornate gold balcony and flowers, 1.25 times wider than tall.\nRow 4: standalone elegant art deco emerald and gold stepped rooftop finial with spire, wide not tall; long straight thin horizontal green grassy turf ledge with bare brown earth underneath; long rectangular slate grey underground tunnel wall panel with dark shaded empty centre and a row of small rivets. Every sprite fully visible with generous separation. Neutral uniform flat pure MAGENTA #ff00ff fills the background and all empty spaces and holes. No grid, no shadows on background, captions, scenery, or border.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "parts.png",
+  "cols": 3,
+  "rows": 4,
+  "names": [
+    "carRed",
+    "carBlue",
+    "steel",
+    "slab",
+    "cross",
+    "dirt",
+    "glass",
+    "door",
+    "balcony",
+    "crown",
+    "ledge",
+    "wall"
+  ],
+  "height": {
+    "carRed": 98,
+    "carBlue": 98,
+    "steel": 64,
+    "slab": 96,
+    "cross": 94,
+    "dirt": 96,
+    "glass": 98,
+    "door": 98,
+    "balcony": 98,
+    "crown": 100,
+    "ledge": 55,
+    "wall": 128
+  },
+  "colors": 64,
+  "tol": 128,
+  "hole_area": 40,
+  "flat": [
+    "carRed",
+    "carBlue",
+    "steel",
+    "slab",
+    "cross",
+    "dirt",
+    "glass",
+    "door",
+    "balcony",
+    "crown",
+    "ledge",
+    "wall"
+  ],
+  "filter": "area"
+}

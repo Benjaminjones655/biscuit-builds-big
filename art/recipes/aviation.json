@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. Strictly frontal orthographic architecture. Flat bases. First row (1) square turquoise airport terminal building module panoramic glass with ivory pillars no roof. (2) double width glass airport terminal with blue double doors and shiny teal glass windows, no roof. (3) tall narrow cream airport control tower shaft section with two windows, flat top and bottom. Second row (1) Top of airport control tower, blue glass panoramic trapezoid and small red radar aerial on roof. (2) thin horizontal asphalt runway section dashed white center and yellow edge paint. (3) friendly white and orange passenger jet airplane in side view pointing right, wheels down. Third row (1) compact yellow asphalt steamroller side view with blue windows. (2) a beautiful single clean symmetrical tall art deco skyscraper icon like the style of airport icon. Four stories, turquoise glass with honey gold trim, a wide entrance and green and gold stepped crown with spire, tiny bushes at base, ivory masonry, no steel. (3) wide shallow orange arched airport terminal roof segment with blue skylight, no building. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/airport.png",
+    "art/web/station.png",
+    "art/web/cladding.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "aviation.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "jetGate",
+    "terminalHall",
+    "radarBase",
+    "controlPod",
+    "runStrip",
+    "plane",
+    "paver",
+    "townHighrise",
+    "airRoof"
+  ],
+  "height": {
+    "jetGate": 100,
+    "terminalHall": 134,
+    "radarBase": 140,
+    "controlPod": 104,
+    "runStrip": 50,
+    "plane": 87,
+    "paver": 96,
+    "townHighrise": 211,
+    "airRoof": 70
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "jetGate",
+    "terminalHall",
+    "radarBase",
+    "controlPod",
+    "runStrip",
+    "plane",
+    "paver",
+    "townHighrise",
+    "airRoof"
+  ],
+  "min_area": 90
+}

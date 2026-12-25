@@ -1,0 +1,13 @@
+{
+  "prompt": "Paint ONE single full bleed 3:2 landscape game screen 1536x1024. The first picture is the exact layout: copy its bands and boxes in the same places. Inside the outlined boxes paint only plain ground. Use the second picture only for style. REMOVE all white guides and do not draw boxes, frames or dividing lines. Use the RIGHT COLUMN ONLY of the four-panel style reference: warm sunny detailed terracotta and amber palette with slightly bolder dark plum outlines and clear bold pixel clusters. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Empty wooden builder's shop. Straight flat orthographic front elevation, warm thick honey oak boards and dark iron bolts. Top fifth a plain wide wooden header beam. Below, single long deep dark warm empty shelf recess with one thick golden shelf edge at 46% height. Lower 40% an empty warmly lit smooth plank countertop. At extreme edges only a few workshop details like a coiled rope and a wrench. NO stock, tools in center, shelves across middle, creatures, vehicles, objects or labels. No UI, no symbols or labels, no split screens.",
+  "model": "OpenAI built-in imagegen",
+  "refs": [
+    "art/src/shop-block.png",
+    "art/style/directions.png"
+  ],
+  "out": "art/shop.png",
+  "width": 360,
+  "height": 240,
+  "source": "art/src/shop.png",
+  "filter": "box"
+}

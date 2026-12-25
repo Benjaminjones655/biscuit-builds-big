@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. Individual stackable building parts in ORTHOGRAPHIC FRONT VIEW with straight flat bases, absolutely no perspective. First row: (1) single rectangular cream masonry stadium arcade with a single arched open passage through it, flat top. (2) rectangular section of RED STADIUM SEATS on bleachers in 3 rows, empty, no roof. (3) horizontal rectangular green striped playing field sod tile with white sports stripe down its center. Second row (1) one floodlight bank on a tall golden post seen from front. (2) a rectangular red framed baseball scoreboard building with a big decorative white baseball emblem in center and two pennants on top, absolutely NO text numbers. (3) a row of six tiny cheerful animal spectators facing camera in colorful caps. Third row (1) long horizontal section of train track in SIDE ELEVATION with shiny steel rail running horizontally on wood sleepers. (2) front on rectangular railway station building module golden brick archway entrance and 2 tall blue windows, horizontal flat top no roof or trains. (3) a single orange gable roof with central ornate round white station clock set into the gable, wide flat base, no building walls. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/stadium.png",
+    "art/web/station.png",
+    "art/web/airport.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "grandstands.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "archBase",
+    "bleacher",
+    "pitchTurf",
+    "stadLamp",
+    "scoreboard",
+    "crowd",
+    "railStrip",
+    "stationHall",
+    "stationRoof"
+  ],
+  "height": {
+    "archBase": 104,
+    "bleacher": 101,
+    "pitchTurf": 54,
+    "stadLamp": 122,
+    "scoreboard": 93,
+    "crowd": 76,
+    "railStrip": 45,
+    "stationHall": 122,
+    "stationRoof": 87
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "archBase",
+    "bleacher",
+    "pitchTurf",
+    "stadLamp",
+    "scoreboard",
+    "crowd",
+    "railStrip",
+    "stationHall",
+    "stationRoof"
+  ],
+  "min_area": 90
+}

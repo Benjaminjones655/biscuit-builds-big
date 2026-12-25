@@ -1,0 +1,75 @@
+{
+  "prompt": "A landscape 3:2 pixel art SPRITE SHEET of exactly 6 separated sprites arranged evenly on a strict 2 column 3 row grid. Use ONLY bottom right of style board for style. Warm honey gold, golden brown rocks and terracotta, textured detail with crisp plum outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. All sprites are isolated GAME TERRAIN cutaways in 2D side view, perfectly straight lines and right angles with no perspective, no machinery, no people, NO OBJECTS ON TOP. \nTOP LEFT: a side-on section of uneven terrain. A solid rectangular dirt platform with 5 equal width columns of different height, grassy top. Column 1 medium, column 2 tallest, column 3 lowest, 4 and 5 medium. Sharp steps like a staircase. \nTOP RIGHT: same side-on section perfectly levelled off, one completely flat horizontal ground surface with no bumps, forming wide solid block of earth with pebbles and thin strip of grass on top.\nMIDDLE LEFT: an empty U-shaped deep rectangular trench in the soil, vertical straight sides with grass lips left and right and a flat bed of beige stones at the bottom. Big empty magenta space in center. \nMIDDLE RIGHT: same trench but with smooth grey concrete filling lower half. \nBOTTOM LEFT: a single fully rectangular rich chestnut dirt terrain tile with very thin bright grassy top and scattered pebbles, crisp sides and sharp corners, width 1.43 times height.\nBOTTOM RIGHT: one fully rectangular rich warm terracotta brown dirt terrain tile, a few golden stones, no grass, sharp corners, width 1.43 times height.\nAll six are entirely separate sprites each centered in its own cell. Leave generous solid flat MAGENTA #ff00ff background everywhere between sprites and in holes. No shadows, letters, numbers, decorations or borders.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "strata.png",
+  "cols": 2,
+  "rows": 3,
+  "names": [
+    "bumps",
+    "flatland",
+    "trench",
+    "filled",
+    "grassTile",
+    "dirtTile"
+  ],
+  "height": {
+    "bumps": 72,
+    "flatland": 66,
+    "trench": 72,
+    "filled": 72,
+    "grassTile": 32,
+    "dirtTile": 32
+  },
+  "colors": 56,
+  "tol": 125,
+  "specks": 2,
+  "flat": [
+    "bumps",
+    "flatland",
+    "trench",
+    "filled",
+    "grassTile",
+    "dirtTile",
+    "grassWest",
+    "grassEast",
+    "dirtWest",
+    "dirtEast"
+  ],
+  "plain": [
+    "grassTile",
+    "dirtTile"
+  ],
+  "tiles": {
+    "grassTile": {
+      "grassWest": [
+        4,
+        2,
+        46,
+        28
+      ],
+      "grassEast": [
+        53,
+        2,
+        46,
+        28
+      ]
+    },
+    "dirtTile": {
+      "dirtWest": [
+        4,
+        3,
+        46,
+        28
+      ],
+      "dirtEast": [
+        53,
+        3,
+        46,
+        28
+      ]
+    }
+  }
+}

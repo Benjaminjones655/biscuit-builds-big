@@ -1,0 +1,48 @@
+{
+  "prompt": "Production pixel art sprite sheet, EVEN RECTANGULAR GRID EXACTLY 3 columns and 3 rows, 9 separate sprites, one centered in each cell. Square image. Use ONLY RIGHT COLUMN of style board. Match its detailed shading, highlights, warm rich gold and terracotta palette and very slightly bolder chocolate plum pixel outlines. Chunky 16-bit pixel art for a young children's game, Game Boy Advance style like Advance Wars. Sunny, round, toy-like machines and friendly animals, clean dark outlines, limited bright palette, plain background behind the action. No text, nothing scary. Nine beautiful distinct detailed standalone miniature cutaway diorama illustrations of the SAME tower construction project at successive stages. Each is roughly square. Keep the ground base of each a small slice of warm rocky earth in cutaway, grassy lip. Orthographic side view like the right reference. No text, numbers, arrows, shadows or grid. \nROW 1: a lumpy uneven dirt hill with tall grassy clumps; yellow excavator with happy beaver in cab scooping soil from deep trench beside orange dumptruck; clearly EMPTY deep rectangular hole in cross section with straight earth walls and exposed light rocks at bottom.\nROW 2: orange white concrete mixer truck pouring wet concrete into a pit; a completed flat thick smooth grey solid foundation slab filling the pit at ground level with rebar stubs; completed two story blue parking garage, two blue garage doors per level separated by rust red steel beams.\nROW 3: half-built tall red steel skeleton atop blue parking garages; tall finished luxurious art deco glass turquoise and gold skyscraper on blue parking garages; yellow tower crane hoisting single blue garage door in air over girder. Every sprite isolated, NO contact with adjacent cells, all completely visible with generous gaps. Background is flat solid MAGENTA #ff00ff everywhere including negative spaces and holes. No cast shadows, captions, grid lines, scene, decoration or border.",
+  "refs": [
+    "art/style/directions.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "diagrams.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "diggingView",
+    "weldingView",
+    "hoistingView",
+    "pourView",
+    "slabView",
+    "parkView",
+    "steelView",
+    "towerView",
+    "liftView"
+  ],
+  "height": {
+    "diggingView": 283,
+    "weldingView": 204,
+    "hoistingView": 259,
+    "pourView": 286,
+    "slabView": 175,
+    "parkView": 283,
+    "steelView": 283,
+    "towerView": 283,
+    "liftView": 216
+  },
+  "colors": 55,
+  "tol": 125,
+  "specks": 2,
+  "flat": [
+    "diggingView",
+    "weldingView",
+    "hoistingView",
+    "pourView",
+    "slabView",
+    "parkView",
+    "steelView",
+    "towerView",
+    "liftView"
+  ],
+  "filter": "area",
+  "hole_area": 40
+}
