@@ -23,10 +23,11 @@ export const skeleton=seq(LEVELS,i=>{
 }).flat()
 const sizes={
   jetGate:[4,6],terminalHall:[8,6],airRoof:[8,3],radarBase:[4,6],controlPod:[8,5],runStrip:[4,2],
-  archBase:[8,5],bleacher:[8,5],pitchTurf:[8,2],scoreboard:[8,5],stadLamp:[4,6],
-  railStrip:[8,2],stationHall:[6,6],stationRoof:[6,4],loco:[6,4],coach:[6,4],
-  pier:[8,4],roadDeck:[12,2],bridgePost:[2,10],cableEnd:[4,9],cableSpan:[12,9],
-  riprap:[8,4],beaconDoor:[12,7],redCourse:[8,5],ivoryCourse:[8,5],balustrade:[12,3],lantern:[8,5],beaconCap:[8,4],
+  asphalt:[4,3],archBase:[8,6],bleacher:[8,6],pitchTurf:[8,2],cupBoard:[8,6],stadLamp:[4,6],
+  rockBed:[8,2],railStrip:[8,2],stationHall:[8,6],stationRoof:[8,4],loco:[4,3],coach:[4,3],
+  pier:[8,4],roadDeck:[12,2],pylonFoot:[2,4],pylonCore:[2,4],pylonTop:[2,4],
+  mainLine:[12,4],sideLine:[4,10],sling:[4,6],
+  riprap:[8,4],stoneBase:[8,2],beaconDoor:[12,6],redCourse:[8,6],ivoryCourse:[8,6],balustrade:[12,3],lantern:[8,5],beaconCap:[8,4],
   steel:[4,2],bay:[4,4],cross:[8,4],glass:[4,6],balcony:[8,6],door:[8,12],crown:[16,6]}
 const panel=(kind,col,floor)=>piece(kind,col*UNIT,GRADE+floor*STOREY,...sizes[kind])
 // Every panel includes the masonry over the surrounding posts and floor edge.
@@ -68,59 +69,81 @@ const grade=(id,heights)=>step(id,1,'dozer',10,'read heights',id+' hills',
 function construct(id,stage,parts,catalog,lesson){
   return step(id,stage,'crane',10,lesson,id.replaceAll('-',' '),parts,null,catalog)
 }
-const air=['terminalHall','jetGate','airRoof','radarBase','controlPod']
-const sports=['archBase','bleacher','pitchTurf','scoreboard','stadLamp']
-const rail=['railStrip','stationHall','stationRoof','coach','loco']
-const river=['pier','roadDeck','bridgePost','cableEnd','cableSpan']
-const rocks=['riprap','beaconDoor','redCourse','ivoryCourse','balustrade','lantern','beaconCap']
+// A façade is lowered in front of its frame. Hangers clip onto the previously
+// installed cable. The slab under a project stays visible through all stages.
+const steelRow=(x,y,width)=>[column(x,GRADE+y),column(x+width-2,GRADE+y),...deck(GRADE+y,x,width/4)]
+const frame=(id,stage,parts,items,y)=>({...construct(id,stage,parts,items,'turn steel upright and span it with girders'),
+  fee:5*Math.ceil(parts.length/5)+5,frame:y+GRADE})
+const cover=(id,stage,parts,items,lesson)=>({...construct(id,stage,parts,items,lesson),cover:true,fee:Math.max(10,2*parts.length)})
+const floor=(id,stage,y)=>step(id,stage,'cement',6,'pour the base',id+' concrete',
+  seq(COLS,x=>piece('slab',x*4,GRADE+y,4,4)),{cement:1})
+const air=['steel','terminalHall','jetGate','airRoof','radarBase','controlPod']
+const sports=['steel','archBase','bleacher','pitchTurf','cupBoard','stadLamp']
+const rail=['rockBed','railStrip','stoneBase','steel','stationHall','stationRoof','coach','loco']
+const river=['pier','pylonFoot','pylonCore','pylonTop','sideLine','mainLine','sling','roadDeck']
+const rocks=['riprap','stoneBase','steel','beaconDoor','redCourse','ivoryCourse','balustrade','lantern','beaconCap']
+const pair=(f)=>[0,16].flatMap(f)
+const strip=(k,h)=>[0,8,16].map(x=>at(k,x,h))
 const airfield=[
   grade('airfield',[0,1,1,2,0,2]),
-  step('runway',2,'paver',6,'surface a lane','roll the six runway sections',seq(6,x=>at('runStrip',x*4,0)),{paver:1},['paver','dozer','tipper']),
-  construct('terminal',3,[at('jetGate',0,2),at('terminalHall',4,2),at('jetGate',12,2),
-    at('airRoof',0,8),at('airRoof',8,8)],air,'span the terminal doors'),
-  construct('control-tower',4,[at('radarBase',18,2),at('radarBase',18,8),at('controlPod',16,14)],air,'balance the control room')
+  step('asphalt-bed',2,'tipper',6,'spread one load','lay the loose asphalt',seq(6,x=>at('asphalt',x*4,0)),{tipper:1},['tipper','dozer','paver']),
+  step('runway',2,'paver',6,'surface a lane','compact the six runway sections',seq(6,x=>at('runStrip',x*4,0)),{paver:1},['paver','dozer','tipper']),
+  floor('apron',3,2),
+  frame('hangar',4,[...steelRow(0,6,8),...steelRow(8,6,8),...steelRow(18,6,4),...steelRow(18,12,4)],air,6),
+  cover('terminal',5,[at('jetGate',0,6),at('terminalHall',4,6),at('jetGate',12,6),
+    at('airRoof',0,12),at('airRoof',8,12)],air,'span the terminal doors'),
+  cover('control-tower',5,[at('radarBase',18,6),at('radarBase',18,12),at('controlPod',16,18)],air,'balance the control room')
 ]
 const arena=[
-  step('bowl',1,'excavator',10,'dig a shallow bowl','remove one surface course',seq(6,x=>block('dirt',x,3)),{excavator:1,tipper:1}),
-  step('arena-base',2,'cement',6,'match a shallow footing','cast the stadium raft',seq(6,x=>block('slab',x,3)),{cement:1}),
-  construct('stands',3,[at('archBase',0,0),at('archBase',16,0),at('bleacher',0,5),at('bleacher',16,5)],sports,'stack matching bleachers'),
-  construct('field',4,[at('pitchTurf',8,0),at('scoreboard',8,2),at('stadLamp',0,10),at('stadLamp',20,10)],sports,'fit the field between stands')
+  grade('pitch-grade',[1,0,1,2,1,1]),
+  step('bowl',2,'excavator',10,'dig a shallow bowl','remove one surface course',seq(6,x=>block('dirt',x,3)),{excavator:1,tipper:1}),
+  floor('arena-base',2,-4),
+  frame('terraces',3,[0,6].flatMap(y=>pair(x=>steelRow(x,y,8))),sports,0),
+  cover('stands',4,pair(x=>[at('archBase',x,0),at('bleacher',x,6)]),sports,'stack matching bleachers'),
+  construct('field',5,[at('pitchTurf',8,0),at('cupBoard',8,2),at('stadLamp',0,12),at('stadLamp',20,12)],sports,'fit the soccer field between stands')
 ]
 const railway=[
   grade('cutting',[1,0,2,0,1,2]),
-  construct('tracks',2,[0,8,16].map(x=>at('railStrip',x,0)),rail,'join the railway tracks'),
-  construct('depots',3,[at('stationHall',0,2),at('stationHall',18,2),at('stationRoof',0,8),at('stationRoof',18,8)],rail,'roof two clock towers'),
-  construct('train',4,[at('coach',6,2),at('loco',12,2)],rail,'couple the train')
+  construct('ballast',2,strip('rockBed',0),rail,'spread a bed of ballast'),
+  construct('tracks',3,strip('railStrip',2),rail,'join the railway tracks'),
+  construct('platforms',4,pair(x=>[at('stoneBase',x,4)]),rail,'support both stations'),
+  frame('depot-frame',4,pair(x=>steelRow(x,6,8)),rail,6),
+  cover('depots',5,pair(x=>[at('stationHall',x,6),at('stationRoof',x,12)]),rail,'roof two clock towers'),
+  construct('train',6,[at('coach',8,4),at('loco',12,4)],rail,'couple the train')
 ]
+const hang=(id,n,parts,lesson)=>({...construct(id,n,parts,river,lesson),hanging:true})
 const bridge=[
-  construct('piers',1,[at('pier',4,0,1),at('pier',16,0,1)],river,'turn two pier segments upright'),
-  construct('roadway',2,[at('roadDeck',0,8),at('roadDeck',12,8)],river,'span the water'),
-  construct('pylons',3,[at('bridgePost',4,10),at('bridgePost',18,10)],river,'align pylons with piers'),
-  construct('suspension',4,[at('cableEnd',0,10),at('cableSpan',6,10),at('cableEnd',20,10)],river,'connect the cables')
+  construct('piers',1,[at('pier',4,0,1),at('pier',16,0,1)],river,'turn two concrete pier segments upright'),
+  {...construct('pylons',2,[4,18].flatMap(x=>[at('pylonFoot',x,8),at('pylonCore',x,12),at('pylonTop',x,16)]),river,'stack three sections per tower'),fee:15},
+  hang('suspension',3,[at('sideLine',0,10),at('mainLine',6,16),at('sideLine',20,10)],'hang the three main cables'),
+  hang('suspenders',4,[0,6,10,14,20].map(x=>at('sling',x,10)),'fasten the vertical suspenders'),
+  hang('roadway',5,[at('roadDeck',0,8),at('roadDeck',12,8)],'hang the road from the suspenders')
 ]
 const lighthouse=[
-  construct('island',1,[0,8,16].map(x=>at('riprap',x,0)),rocks,'join the breakwater'),
-  construct('light-house',2,[at('beaconDoor',6,4),at('redCourse',8,11),at('ivoryCourse',8,16)],rocks,'center the lighthouse courses'),
-  construct('lamp-room',3,[at('balustrade',6,21),at('lantern',8,24)],rocks,'balance the lantern room'),
-  construct('beacon',4,[at('beaconCap',8,29)],rocks,'cap the lantern')
+  construct('island',1,strip('riprap',0),rocks,'join the breakwater'),
+  construct('footing',2,strip('stoneBase',4),rocks,'anchor the lighthouse'),
+  frame('light-frame',3,[0,6,12].flatMap(y=>steelRow(8,6+y,8)),rocks,6),
+  cover('light-house',4,[at('beaconDoor',6,6),at('redCourse',8,12),at('ivoryCourse',8,18)],rocks,'center the lighthouse courses'),
+  construct('lamp-room',5,[at('balustrade',6,24),at('lantern',8,27)],rocks,'balance the lantern room'),
+  construct('beacon',5,[at('beaconCap',8,32)],rocks,'cap the lantern')
 ]
 export const PROJECTS=[
   {id:'skyscraper',icon:'townHighrise',steps:tower},
   {id:'airport',icon:'airport',steps:airfield},
-  {id:'stadium',icon:'stadium',steps:arena},
+  {id:'stadium',icon:'soccerGround',steps:arena},
   {id:'railway',icon:'station',steps:railway},
   {id:'bridge',icon:'bridge',steps:bridge,water:true},
   {id:'lighthouse',icon:'light',steps:lighthouse,water:true}
 ]
 for(const [i,plot] of PROJECTS.entries()){
-  plot.stages=i?plot.steps.map(c=>c.id):STAGES
+  plot.stages=i?[...new Map(plot.steps.map(c=>[c.stage,c.id])).values()]:STAGES
   let previous=[]
   for(const c of plot.steps){
     c.plot=i
     if(!i)continue
-    c.old=previous
+    c.old=c.id==='pitch-grade'?arena[1].parts:previous
     c.removes=c.machine==='dozer'||c.machine==='excavator'
-    if(!c.removes)previous=[...previous,...c.parts]
+    if(!c.removes)previous=[...previous.filter(p=>c.id!=='runway'||p.kind!=='asphalt'),...c.parts]
     c.top=Math.max(6,...[...c.old,...c.parts].map(p=>p.y+p.h-GRADE))
   }
 }
@@ -160,7 +183,13 @@ export function landing(s){
   const [w,h]=dimensions(s.hook,s.turn)
   const pos={x:s.x,y:s.id==='parking'?UNIT:GRADE,w,h}
   if(s.id==='finish') return {...pos,y:s.y}
-  for(const p of current(s).old||[])if(overlaps(pos,p))pos.y=Math.max(pos.y,p.y+p.h)
+  const c=current(s)
+  if(c.hanging){
+    // Suspend the deck beneath its wires and hook the cables onto the towers.
+    const socket=c.parts.find(p=>p.kind===s.hook&&p.x===s.x)
+    return {...pos,y:socket?.y??c.parts[0].y}
+  }
+  for(const p of current(s).old||[])if(!(c.cover&&p.kind==='steel')&&overlaps(pos,p))pos.y=Math.max(pos.y,p.y+p.h)
   for(const i of s.built){
     const p=current(s).parts[i]
     if(overlaps(pos,p)) pos.y=Math.max(pos.y,p.y+p.h)
@@ -173,9 +202,7 @@ export function match(s,pos){
     p.x===pos.x && p.y===pos.y && p.w===pos.w && p.h===pos.h)
   if(i<0)return -1
   if(s.id==='finish') return s.hook==='crown'&&s.built.length!==parts.length-1?-1:i
-  // The camera only leaves a floor when its last girder has been set.
-  const floor=pos.y-((pos.y-UNIT)%STOREY)
-  if(!current(s).plot&&parts.some((p,j)=>p.y<floor&&!s.built.includes(j)))return -1
+  // Support is local to the footprint. Independent spans can rise at different rates.
   // A placement cannot trap an unfilled slot below it.
   return parts.some((p,j)=>p.y<pos.y && overlaps(pos,p) && !s.built.includes(j))?-1:i
 }
@@ -195,7 +222,8 @@ export function blueprint(id,mode='after',save=null){
         p.y/UNIT>=DEPTH+c.target[x]-save.work[x]:save.work[x]>0)
       return c.removes?!done:done
     })
-    return {old:c.old,fresh}
+    const old=c.id==='runway'?c.old.filter(p=>!fresh.some(tile=>tile.x===p.x)):c.old
+    return {old,fresh}
   }
   const done=(p,i)=>after || (save && (c.stage>=3 ? save.built.includes(i) :
     (id==='pour'?p.y/UNIT<save.work[p.x/UNIT]:p.y/UNIT>=(id==='level'?DEPTH+BUMPS[p.x/UNIT]:DEPTH)-save.work[p.x/UNIT])))

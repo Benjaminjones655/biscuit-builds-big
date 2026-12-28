@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 import {create} from '../kit/main.js'
 import {memoryStore} from '../kit/save.js'
 import {tap,drive} from '../kit/tests/stub.js'
 import {CONTENT, PROJECTS, assembly, nextStep, GOODS, current, landing, match, loads, total, blueprint, basement, skeleton, facade, slab, dirt, GRADE, WIDTH, UNIT, LOAD, complete, remaining, ROOF, dimensions, provision} from '../src/content.js'
-import {startStep} from '../src/game.js'
+import {startStep,repair,newSave} from '../src/game.js'
 import {PASSWORDS} from '../src/passwords.js'
 import {next} from './player.js'
 
@@ -64,7 +65,7 @@ test('only the current numbered stage opens and the illustrated order persists',
   keys(g,'a','down','down','a','right','b','b')
   assert.equal(g.state.play.cart,true)
   assert.equal(g.state.save.coins,6)
-  keys(g,'a','b')
+  keys(g,'right','a','b')
   assert.equal(g.state.save.back,'site')
   keys(g,'b')
   assert.equal(g.state.save.scene,'site')
@@ -72,14 +73,15 @@ test('only the current numbered stage opens and the illustrated order persists',
 
 test('the shopping cart refunds an unused pack, with a separate departure control',()=>{
   const g=play('shop')
-  keys(g,'a','right','up','b','b')
+  keys(g,'a','right','b','b')
   assert.equal(g.state.play.refund,0)
   keys(g,'a')
   assert.equal(g.state.save.stock.steel,0)
   assert.equal(g.state.save.coins,25)
-  keys(g,'a')
+  assert.equal(g.state.play.cart,false)
+  keys(g,'right','a')
   assert.equal(g.state.save.scene,'shop')
-  keys(g,'left','a','right','a')
+  keys(g,'right','a','a','right','right','a')
   assert.equal(g.state.save.scene,'site')
 })
 
@@ -253,7 +255,7 @@ test('five-beam packs and early window purchases survive stage changes and reloa
   keys(g,'a')
   assert.equal(g.state.save.stock.steel,5)
   assert.equal(g.state.save.coins,26)
-  keys(g,'a','a','a','down','a','a','right','a')
+  keys(g,'a','a','a','down','a','a','right','right','a')
   const until=(game,id,scene)=>{
     for(let i=0;i<3000;i++){
       const s=game.state.save
@@ -265,7 +267,7 @@ test('five-beam packs and early window purchases survive stage changes and reloa
   }
   until(g,'structure','shop')
   assert.equal(g.state.save.stock.steel,4)
-  keys(g,'a','a','a','a','a','a','a','a','down','down','a','a','down','a','a','right','a')
+  keys(g,'a','a','a','a','a','a','a','a','down','down','a','a','down','a','a','right','right','a')
   assert.equal(g.state.save.stock.glass,2)
   until(g,'finish','shop')
   const again=play(null,store)
@@ -338,13 +340,13 @@ test('unused beams from an opened pack can be sold at their unit price',()=>{
   keys(g,'left','left','left','left','right','right','a')
   assert.equal(g.state.save.scene,'shop')
   const before=g.state.save.coins
-  keys(g,'right','down','a','a','a')
+  keys(g,'right','a','a','a')
   assert.equal(remaining(g.state.save,'steel'),3)
   keys(g,'a')
   assert.equal(remaining(g.state.save,'steel'),0)
   assert.equal(g.state.save.stock.steel,2)
   assert.equal(g.state.save.coins,before+18)
-  assert.equal(g.state.play.refund,-1)
+  assert.equal(g.state.play.refund,1)
   drive(g,next)
 })
 
@@ -364,4 +366,145 @@ test('payday can sell all spare goods once without undoing any work',()=>{
   assert.equal(g.state.save.stock.steel,0)
   assert.equal(g.state.save.coins,coins+4)
   drive(g,next)
+})
+
+
+test('every civil machine can leave during a job and return from the tabs without losing work',()=>{
+  for(const c of CONTENT.filter(c=>!assembly(c))){
+    const g=play(c.id)
+    while(!c.target[g.state.save.x])keys(g,'right')
+    if(c.machine==='cement')hold(g,'a',280)
+    else keys(g,'a')
+    const {work,partial,stock,x}=structuredClone(g.state.save)
+    keys(g,'down')
+    assert.equal(g.state.save.scene,'shop',c.id)
+    keys(g,'up','right','a')
+    assert.equal(g.state.save.scene,'plan')
+    keys(g,'right')
+    assert.equal(g.state.play.tab,2)
+    keys(g,'a')
+    const s=g.state.save
+    assert.equal(s.scene,'site')
+    assert.equal(s.x,x)
+    assert.deepEqual(s.work,work)
+    assert.deepEqual(s.partial,partial)
+    assert.deepEqual(s.stock,stock)
+  }
+})
+
+test('compaction replaces only the strip under the roller and retains the rest of the loose bed',()=>{
+  const g=play('runway')
+  keys(g,'right','a')
+  const {old,fresh}=blueprint('runway','before',g.state.save)
+  assert.equal(old.length,5)
+  assert.ok(old.every(p=>p.kind==='asphalt'&&p.x!==4))
+  assert.deepEqual(fresh.map(p=>p.x),[4])
+  assert.equal(fresh[0].kind,'runStrip')
+})
+
+test('new steel frames need real column rotations before cladding can cover them',()=>{
+  const frames=CONTENT.filter(c=>c.frame)
+  assert.equal(frames.length,4)
+  for(const c of frames){
+    const s=PASSWORDS[c.id]()
+    assert.ok(c.parts.some(p=>p.turn===1)&&c.parts.some(p=>p.turn===0))
+    const col=c.parts[0]
+    const a={...s,hook:'steel',x:col.x}
+    assert.equal(match(a,landing(a)),-1)
+    a.turn=1
+    assert.equal(match(a,landing(a)),0)
+    assert.ok(nextStep(c).old.includes(col))
+    assert.equal(nextStep(c).cover,true)
+  }
+})
+
+test('opening scenes run long enough to play each event and return to the title',()=>{
+  for(const p of PROJECTS.slice(1)){
+    const g=play(p.id+'-opening')
+    keys(g,'a')
+    assert.equal(g.state.save.id,p.steps.at(-1).id)
+    g.tick(15100)
+    assert.equal(g.state.save.scene,'reveal')
+    assert.ok(g.audio.log.some(e=>e.name==='cheer'))
+    tap(g,'a')
+    assert.equal(g.state.screen,'title')
+  }
+})
+
+test('saves from before version seven start over with a fresh town',()=>{
+  for(let v=1;v<7;v++){
+    const raw=JSON.parse(readFileSync(new URL('./saves/v'+v+'.json',import.meta.url),'utf8'))
+    assert.deepEqual(repair(raw),newSave())
+  }
+  const old={...PASSWORDS.roadway(),v:6,built:[0]}
+  const parked={...PASSWORDS.start(),v:6,completed:[0,2],jobs:{4:old}}
+  for(const save of [old,parked]){
+    const store=memoryStore({save}),g=play(null,store)
+    assert.deepEqual(g.state.save,newSave())
+    keys(g,'down','right','a')
+    assert.equal(g.state.save.id,'piers')
+    drive(g,next)
+  }
+  const kept={...PASSWORDS.roadway(),built:[0]}
+  assert.deepEqual(play(null,memoryStore({save:kept})).state.save,kept)
+})
+
+test('Right selects the matching cart row and A removes items without touching another purchase',()=>{
+  const g=play('shop')
+  keys(g,'a','down','a','right')
+  assert.equal(g.state.play.refund,1)
+  assert.equal(g.state.play.tab,-1)
+  keys(g,'b','b','a')
+  assert.equal(g.state.save.stock.bay,0)
+  assert.equal(g.state.save.stock.steel,5)
+  assert.equal(g.state.save.coins,20)
+  assert.equal(g.state.play.refund,0)
+  keys(g,'a')
+  assert.equal(g.state.save.coins,25)
+  assert.equal(g.state.play.cart,false)
+  assert.equal(g.state.play.cursor,1)
+})
+
+test('a child can build the whole left stadium frame before starting the right',()=>{
+  const g=play('terraces')
+  // Choose steel and set the first pair of posts at the two edges.
+  keys(g,'down','a')
+  function place(...buttons){
+    const count=g.state.save.built.length
+    keys(g,...buttons,'a')
+    g.tick(1000)
+    assert.equal(g.state.save.built.length,count+1)
+    assert.ok(g.state.save.built.every(i=>current(g.state.save).parts[i].x<8))
+  }
+  for(let level=0;level<2;level++){
+    place('up')
+    place('a','up','right','right','right')
+    place('a','left')
+    place('a','left','left')
+    if(!level)keys(g,'a')
+  }
+  assert.equal(g.state.save.built.length,8)
+  drive(g,next)
+})
+
+test('independent stacks are legal but an overhanging girder cannot trap a missing support',()=>{
+  for(const id of ['parking','structure','hangar','terraces','light-frame']){
+    const s=PASSWORDS[id](),c=current(s)
+    const col=c.parts.find(p=>p.turn===1)
+    const line=c.parts.filter(p=>p.x===col.x)
+    for(const part of line){
+      const a={...s,hook:part.kind,x:part.x,turn:part.turn}
+      const i=match(a,landing(a))
+      if(id==='parking'&&part.kind==='steel'&&!part.turn&&s.built.length===1){
+        // The first beam also spans half of a parking bay.
+        assert.equal(i,-1)
+        const bay=c.parts.find(p=>p.kind==='bay')
+        const b={...s,hook:'bay',x:bay.x}
+        assert.equal(match(b,landing(b)),c.parts.indexOf(bay))
+        s.built.push(c.parts.indexOf(bay))
+      }else if(id==='parking'&&part.y>8)break
+      assert.equal(match(a,landing(a)),c.parts.indexOf(part))
+      s.built.push(c.parts.indexOf(part))
+    }
+  }
 })

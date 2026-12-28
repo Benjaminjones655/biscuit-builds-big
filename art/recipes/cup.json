@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. No text, nothing scary. Orthographic sprites for a soccer game. Row 1: 1 cheerful brown beaver player in bright red soccer uniform, white shorts, no hat, full body side view running toward right; 2 same beaver in same kit kicking right foot high to right; 3 adorable cream bunny player in blue soccer uniform and white shorts running toward LEFT. Row 2: 1 same blue bunny player kicking with foot outstretched LEFT; 2 one black and white classic soccer ball; 3 one white soccer goal net seen slightly from side open toward left. Row 3: 1 reproduce the row of 6 tiny fans in reference except they are screaming happily, paws raised, cheering, same order; 2 low wide electronic dark blank scoreboard with red frame, soccer ball ornament at top and red flags either side; 3 finished soccer stadium icon like reference but with green rectangular soccer field, white goal nets and center circle. No baseball. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/hero.png",
+    "art/web/crowd.png",
+    "art/web/stadium.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "cup.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "kickRed0",
+    "kickRed1",
+    "kickBlue0",
+    "kickBlue1",
+    "football",
+    "net",
+    "fans",
+    "cupBoard",
+    "soccerGround"
+  ],
+  "height": {
+    "kickRed0": 78,
+    "kickRed1": 78,
+    "kickBlue0": 78,
+    "kickBlue1": 78,
+    "football": 45,
+    "net": 69,
+    "fans": 70,
+    "cupBoard": 93,
+    "soccerGround": 132
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "kickRed0",
+    "kickRed1",
+    "kickBlue0",
+    "kickBlue1",
+    "football",
+    "net",
+    "fans",
+    "cupBoard",
+    "soccerGround"
+  ],
+  "min_area": 90
+}

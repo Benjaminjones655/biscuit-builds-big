@@ -178,7 +178,7 @@ def pack(game, records):
         items.append((file.stem, Image.open(file).convert('RGBA'), hashlib.sha256(file.read_bytes()).hexdigest()))
     if not items: raise ValueError('no sprites in art/web to pack')
     items.sort(key=lambda it: (-it[1].height, it[0]))
-    W = 1024; x = y = 1; row = 0; at = {}
+    W = 1536; x = y = 1; row = 0; at = {}
     for name, im, digest in items:
         if im.width + 2 > W: raise ValueError(f'{name} is {im.width} pixels wide: too big for the sheet; make it a picture of its own in src/art.js')
         if x + im.width + 1 > W: x = 1; y += row + 1; row = 0

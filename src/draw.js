@@ -11,6 +11,9 @@ const digit=n=>'num'+n
 
 // Cache the atlas coordinates supplied by the kit. Only moving pivots need a transform.
 const sources=new WeakMap()
+// Neutral controller hardware and diagrams keep the load, red A and blueprint in color.
+const grayControls=new Set(['hudPlate','padVertical','padHorizontal','padDown','back',
+  'tealSpin','tealLeft','tealRight','tealDown','seatMark'])
 function painter(ctx,art){
   let cells=sources.get(art)
   if(!cells){cells=new Map();sources.set(art,cells)}
@@ -35,6 +38,8 @@ function painter(ctx,art){
     const [img,sx,sy,sw,sh]=cell(k)
     w=Math.max(1,Math.round(w*2));h=Math.max(1,Math.round(h*2))
     const tx=Math.round(2*x),ty=Math.round(2*y)
+    const gray=grayControls.has(k)
+    if(gray)ctx.filter='grayscale(100%)'
     if(alpha!==1)ctx.globalAlpha=alpha
     if(k==='wall'){
       ctx.drawImage(img,sx+48,sy+29,sw-96,sh-58,tx-Math.round(w/2),ty-Math.round(h/2),w,h)
@@ -48,6 +53,7 @@ function painter(ctx,art){
       ctx.restore()
     }else ctx.drawImage(img,sx,sy,sw,sh,tx-Math.round(w/2),ty-Math.round(h/2),w,h)
     if(alpha!==1)ctx.globalAlpha=1
+    if(gray)ctx.filter='none'
   }
   function fit(k,x,y,w,h,alpha=1,angle=0,flip=false){
     const [,,,a,b]=cell(k),f=Math.min(w/a,h/b)
@@ -134,6 +140,31 @@ export function draw(ctx,frame){
   function piece(p,left,bottom,u,alpha=1,override=null){
     const k=override||partArt(p),turned=p.turn&&!override&&p.kind!=='pier'
     const x=left+(p.x+p.w/2)*u,y=bottom-(p.y+p.h/2)*u
+    if(!override&&k==='mainLine'){
+      sprite(k,x,y,(p.w+1.8)*u,p.h*u,0,alpha)
+      return
+    }
+    if(!override&&k==='sideLine'){
+      const sign=p.x===0?1:-1
+      sprite(k,x+sign*.53*u,y,(p.w+1.35)*u,p.h*u,0,alpha,sign<0)
+      return
+    }
+    if(!override&&k==='sling'&&p.y===GRADE+10){
+      // Each pair hangs down from a different part of the cable curve.
+      const heights={0:[1.9,5.0],6:[8.4,7.1],10:[6.68,6.68],14:[7.1,8.4],20:[5.0,1.9]}
+      const lengths=heights[p.x]||[6,6]
+      for(let i=0;i<2;i++){
+        const h=lengths[i]*u
+        ctx.globalAlpha=alpha
+        clipArt('sling',x+(2*i-1)*u,bottom-p.y*u-h/2,.48*u,h,i*.72,0,.28,1)
+        ctx.globalAlpha=1
+      }
+      return
+    }
+    if(!override&&k==='riprap'){
+      sprite(k,x,y-.3*u,p.w*u,(p.h+.6)*u,0,alpha)
+      return
+    }
     if(!override&&['glass','door','balcony'].includes(p.kind)){
       // The opaque stone backing covers the post and girder seams at the edges.
       clipArt('cladding',x,y,p.w*u+.25,p.h*u+.25,.12,.13,.2,.075)
@@ -149,7 +180,7 @@ export function draw(ctx,frame){
     sprite(k,x,y,(turned?p.h:p.w)*u,(turned?p.w:p.h)*u,turned?Math.PI/2:0,alpha,mirrored(p))
   }
   function mirrored(p){
-    return p.kind==='loco'||p.x>=12&&['cableEnd','bleacher','jetGate'].includes(p.kind)
+    return p.kind==='loco'||p.x>=12&&['sideLine','bleacher','jetGate'].includes(p.kind)
   }
   // Present merchandise with its installed proportions, including the stone window rails.
   function product(k,x,y,w,h){
@@ -210,7 +241,7 @@ export function draw(ctx,frame){
     if(site&&stadium)sprite('wall',x,line+2*u,w,4*u)
     if(site&&project(row).water)clipArt('lagoon',x,line+4,w,8,.2,.24,.6,.14)
     if(project(row).water){
-      const h=site?240-line:4*u
+      const h=site||party?240-line:4*u
       sprite('lagoon',x,line+h/2,w,h)
       if(site)bank(left/2,line,left,h)
     }else{
@@ -224,15 +255,24 @@ export function draw(ctx,frame){
         clipArt('soilBank',x,soil+h/2,w,h,.03,.05,.9,.38)
       }
     }
-    for(const p of old)piece(p,left,base,u,after&&!party?.57:1)
+    const skins=[...old,...fresh].filter(p=>['jetGate','terminalHall','archBase','bleacher','radarBase',
+      'stationHall','beaconDoor','redCourse','ivoryCourse'].includes(p.kind))
+    for(const p of old){
+      if(p.kind==='steel'&&skins.some(q=>q.x<=p.x&&q.x+q.w>=p.x+p.w&&q.y<=p.y&&q.y+q.h>=p.y+p.h))continue
+      // Keep the supporting structure legible behind the work in progress.
+      const behind=site&&((row.cover&&p.kind==='steel')||
+        (row.hanging&&['sideLine','mainLine','sling'].includes(p.kind))||
+        (row.id==='runway'&&p.kind==='asphalt'))
+      piece(p,left,base,u,behind?(p.kind==='steel'?.27:.49):after&&!party?.57:1)
+    }
     for(const p of fresh)if(!(party&&row.id==='train'))piece(p,left,base,u)
     if(!site&&row.removes){
       if(!after)for(const p of fresh)piece(p,left,base,u,.64,'wireline')
-      else if(stadium)for(const p of row.parts)piece(p,left,base,u,.48,'wireline')
+      else if(row.id==='bowl')for(const p of row.parts)piece(p,left,base,u,.48,'wireline')
     }
     if(!site&&row.machine==='cement'&&!after){
       for(const p of row.parts)if(!fresh.includes(p))piece(p,left,base,u,.48,'wireline')
-      if(live)wetConcrete(live,left,line+4*u,u)
+      if(live)wetConcrete(live,left,base-row.parts[0].y*u,u)
     }
     return base
   }
@@ -240,10 +280,10 @@ export function draw(ctx,frame){
     picture('plan')
     const active=stageIndex(s),i=g.cursor,stages=project(s).stages
     stages.forEach((id,j)=>{
-      const x=stages.length===5?GUIDE.stages[j]:66+76*j
+      const x=stages.length===5?GUIDE.stages[j]:180+(j-(stages.length-1)/2)*50
       index(j+1,x,15,15)
-      if(j===i)sprite('frame',x+shake,53,60,54)
-      model(id,'after',x,53,51,42)
+      if(j===i)sprite('frame',x+shake,53,stages.length===6?50:60,54)
+      model(id,'after',x,53,stages.length===6?43:51,42)
       if(j!==active)fit(j<active?'tick':'lock',x+19,72,14,16)
     })
     model(stages[i],'after',180,145,200,115)
@@ -255,10 +295,13 @@ export function draw(ctx,frame){
   function plan(){
     picture('plan')
     const live=s.review?s:null
-    index(c.stage,43,16,17)
-    model(s.id,'before',GUIDE.plan[0],69,122,110,live)
-    fit('forward',180+shake,68,26,22)
-    model(s.id,'after',GUIDE.plan[1],69,122,110)
+    const shopPlan=s.review&&s.back==='shop'
+    if(shopPlan)tabs(1,false)
+    const y=shopPlan?83:69,h=shopPlan?83:110
+    index(c.stage,39,shopPlan?53:16,17)
+    model(s.id,'before',GUIDE.plan[0],y,122,h,live)
+    fit('forward',180+shake,y,26,22)
+    model(s.id,'after',GUIDE.plan[1],y,122,h)
     sprite('panel',180,167,302,76)
     fit('cart',61,167,36,33)
     const list=Object.entries(c.order)
@@ -272,111 +315,221 @@ export function draw(ctx,frame){
     })
     button('b',40,GUIDE.bar)
     fit(s.review?(s.back==='site'?'site':'cart'):'plans',65,GUIDE.bar,29,21)
-    if(s.review){fit('arrow',156,GUIDE.bar,16,14);fit('pause-exit',180,GUIDE.bar,20,19)}
+    if(s.fromTabs&&s.review){
+      fit('arrow',160,GUIDE.bar,18,14);fit('arrow',200,GUIDE.bar,18,14,1,Math.PI)
+    }else if(s.review){
+      fit('arrow',113,GUIDE.bar,15,14);fit('pause-exit',132,GUIDE.bar,19,19)
+      fit('arrow',166,GUIDE.bar,14,14,1,Math.PI/2);fit('shopFront',186,GUIDE.bar,21,20)
+      if(shopPlan){fit('arrow',216,GUIDE.bar,14,14,1,Math.PI);fit('site',237,GUIDE.bar,19,19)}
+    }
     button('a',268,GUIDE.bar)
     fit('forward',292,GUIDE.bar,19,15)
     fit(s.back==='site'?'site':'cart',318,GUIDE.bar,24,21)
   }
+  function tabs(active,focus){
+    for(let i=0;i<3;i++){
+      const x=81+99*i,t=i===active
+      sprite('panel',x,21,94,35,0,t?1:.58)
+      if(t)sprite('frame',x+(focus?shake:0),21,98,37)
+      if(t&&focus)button('a',x-30,21,17)
+      fit(['shopFront','plans','site'][i],x+(i===2?13:0),21,39,27)
+      if(i===2)fit('forward',x-10,21,19,18)
+    }
+  }
   function shop(){
     picture('plan')
-    sprite('panel',99,24,143,46)
-    fit('pig',57,24,37,29)
-    amount(s.coins,117,24,17)
-    fit('cart',g.cart&&g.refund>=0?211:250,26,48,36)
-    const list=c.sells,n=list.length,dy=155/n
-    const shelf=i=>50+dy*(i+.5)
-    const cartY=i=>50+(i+.5)*115/n
+    const focus=g.tab>=0
+    tabs(focus?g.tab:0,focus)
+    fit('pig',57,54,35,25)
+    amount(s.coins,116,54,16)
+    const selling=g.cart&&g.refund>=0
+    const canReturn=c.sells.some(k=>sellCount(s,k))
+    fit('cart',selling?211:250,54,39,25)
+    const list=c.sells,n=list.length,dy=141/n
+    const shelf=i=>68+dy*(i+.5)
+    const cartY=shelf
     list.forEach((k,i)=>{
-      const y=shelf(i),selected=!g.cart&&i===g.cursor
+      const y=shelf(i),selected=!focus&&!g.cart&&i===g.cursor
       const x=selected?99+shake:99
       sprite('panel',x,y,139,dy-1,0,selected?1:.58)
       if(selected)sprite('frame',x,y,143,dy+2)
       if(GOODS[k].pack>1)amount(GOODS[k].pack,x-46,y,11,false)
-      product(k,x-13,y,42,dy-7)
+      product(k,x-13,y,42,dy-3)
       amount(GOODS[k].price,x+38,y,12)
       if(selected)button('a',x-69,y,18)
       const count=remaining(s,k)
-      if(!count)return
       const cy=cartY(i)
-      if(g.cart&&g.refund===i){
-        sprite('frame',252,cy,141,115/n+7)
+      if(!count){
+        // A rented machine already in service is present but cannot be sold twice.
+        if(!assembly(s)&&s.stock[k]){
+          product(k,235,cy,37,dy-3)
+          fit('tick',276,cy,17,16)
+        }
+        return
+      }
+      const selectedCart=g.cart&&g.refund===i
+      sprite('hudPlate',253,cy,136,dy-1,0,selectedCart?1:.55)
+      if(selectedCart){
+        sprite('frame',252,cy,141,dy+2)
         button('a',191,cy,16)
         fit('discard',207,cy,15,15)
-        fit('forward',248,23,23,18,1,Math.PI)
-        amount(value(k,sellCount(s,k)),294,24,15)
+        fit('forward',248,53,23,18,1,Math.PI)
+        amount(value(k,sellCount(s,k)),294,54,15)
       }
-      product(k,235,cy,37,115/n-1)
+      product(k,235,cy,37,dy-3)
       amount(count,276,cy,13,false)
     })
     if(age<310&&fx.k){
       const t=fx.type==='buy'?age/310:1-age/310,i=list.indexOf(fx.k)
       product(fx.k,mix(91,229,t),mix(shelf(i),cartY(i),t)-24*Math.sin(t*Math.PI),38,22)
     }
-    const exit=g.cart&&g.refund<0
-    if(exit)sprite('frame',255+shake,184,140,43)
-    if(exit)button('a',214,184,19)
-    fit('forward',248,184,40,27)
-    fit('site',291,184,34,31)
-    if(!g.cart)fit('arrow',179,126,13,12,1,Math.PI)
-    else fit('arrow',179,126,13,12)
+    if(!focus){
+      if(!g.cart){
+        fit('arrow',42,223,15,14,1,Math.PI/2);fit('shopFront',64,223,23,20)
+        fit('tealRight',120,223,16,14);fit(canReturn?'cart':'site',146,223,26,21)
+        if(canReturn){
+          fit('tealRight',186,223,16,14);fit('site',211,223,24,20)
+          fit('tealRight',179,shelf(g.cursor),16,14)
+        }
+      }else{
+        fit('tealLeft',40,223,16,14);fit('shopFront',63,223,22,20)
+        button('a',117,223,17);fit('discard',138,223,17,17)
+        fit('tealRight',198,223,16,14);fit('site',222,223,23,20)
+      }
+    }else{
+      fit('arrow',54,223,15,14);fit('arrow',84,223,15,14,1,Math.PI)
+      fit('arrow',146,223,15,14,1,-Math.PI/2);fit(g.tab===2?'cart':'shopFront',170,223,25,20)
+    }
     review(309,222)
+  }
+  // Move in on the completed project once the ribbon is down. The builders
+  // stay at the ceremony while the field, railway or bay fills the view.
+  function opening(t,zoom){
+    const id=s.id,night=id==='beacon'?ease((t-1100)/1650):0
+    const u=mix(Math.min(9,125/c.top),Math.min(13.2,181/c.top),zoom)
+    const line=mix(141,id==='field'?190:208,zoom),left=180-12*u
+    if(night)sprite('nightBay',180,line/2,361,line+2,0,night)
+    elevation(c,'after',null,left,line,u,false,true)
+    if(project(c).water&&zoom<1){
+      // Keep the ribbon party on the near shore as the camera moves toward the bay.
+      const edge=Math.round(350+130*zoom)
+      if(edge<480)art.picture({drawImage(img){
+        ctx.drawImage(img,0,edge,720,480-edge,0,edge,720,480-edge)
+      }},'payday')
+    }
+    if(id==='beacon'){
+      // The vessel catches the beam as it approaches the rocky point.
+      const phase=Math.max(0,t-2050)%8500
+      const turn=ease((phase-3650)/850)
+      const x=386-129*ease(phase/3900)+129*ease((phase-4340)/3740)
+      const lamp=line-29.5*u
+      const lit=ease((t-1960)/720)
+      const angle=(phase-3900)*Math.PI*4/8500
+      const reach=182*Math.cos(angle)
+      const slope=.13+1.03*ease((phase-2870)/840)*(1-ease((phase-4380)/760))
+      if(lit){
+        sprite('lightRay',180+reach*Math.cos(slope)/2,lamp+Math.abs(reach)*Math.sin(slope)/2,
+          Math.abs(reach),50,reach<0?-slope:slope,.78*lit,reach<0)
+        fit('lampBulb',180,lamp,24,24,lit)
+        fit('glints',180,lamp,45,43,lit*.81,angle/3)
+      }
+      const y=line-12
+      sprite('ferry',x,y,48*(.42+.58*Math.abs(Math.cos(turn*Math.PI))),34,.02*Math.sin(t/200),lit,turn>.5)
+      if(phase>3440&&phase<4670)fit('glints',x,y-25,32,31,Math.sin((phase-3440)/1230*Math.PI),phase/400)
+    }else if(id==='roadway'&&t){
+      const road=line-10*u
+      for(const d of [-1,1])sprite('roadDeck',180+d*18*u,road+u,12*u,2*u)
+      for(let j=0;j<4;j++){
+        const d=j%2?-1:1
+        const f=((t-600)/([4900,5700,4900,5700][j])+j*.25+1)%1
+        fit(d>0?'townAuto':'sunAuto',180+420*d*(f-.5),road-(d>0?9:7),d>0?31:24,d>0?19:15,zoom)
+      }
+      fit('ferry',390-420*(t%11500)/11500,line-9,46,30,zoom)
+    }else if(id==='train'){
+      // Reverse to the first platform, wait for boarding, then shuttle.
+      const phase=Math.max(0,t-2500)%12000
+      const dx=t<2500?-7*ease((t-650)/1850):-7+14*ease((phase-2100)/3500)-14*ease((phase-8100)/3500)
+      const base=line-4*u,origin=180+dx*u
+      const right=phase>=6000
+      const local=phase%6000
+      for(const p of c.parts)piece(p,left+dx*u,line+GRADE*u,u)
+      if(t>2140&&local<2240){
+        for(let i=0;i<3;i++){
+          const f=clamp((local-430*i)/1120)
+          const from=right?218-i*13:139+i*13
+          const door=origin-2*u
+          const pose=f>0&&f<1?[1,0,2,0][Math.floor(t/110)%4]:0
+          fit('board'+pose,mix(from,door,ease(f)),base-13-6*ease((f-.72)/.28),27,26,1-ease((f-.85)/.15),0,from>door)
+        }
+      }
+      if(t>440)for(let i=0;i<4;i++){
+        const f=(t/1170+i/4)%1
+        fit('puff',origin+3*u-f*21,base-2.85*u-32*f,10+19*f,9+20*f,1-f)
+      }
+    }else if(id==='control-tower'&&t){
+      for(const d of [-1,1])for(let i=0;i<5;i++)sprite('runStrip',180+d*(14+4*i)*u,line-u,4*u+.4,2*u,0,zoom)
+      const f=Math.max(0,t-850)%6200/6200
+      const rise=ease((f-.53)/.43)
+      const x=-45+464*(.3*f+.7*f*f)
+      const y=line-2*u-21-137*rise
+      fit('plane',x,y,90,43,1,-.39*ease((f-.38)/.25))
+      if(f>.42&&f<.75)fit('puff',x-40,y+13,23,14,1-ease((f-.42)/.33))
+    }else if(id==='field'&&t){
+      const phase=Math.max(0,t-3750)%6500
+      const goal=phase>4280
+      for(const d of [-1,1]){
+        const x=180+d*8*u
+        for(let j=0;j<6;j++){
+          const a=clamp((t-2050-230*j)/170)
+          if(a)for(let r=0;r<2;r++){
+            ctx.globalAlpha=a
+            clipArt(goal&&Math.floor(phase/290)%2?'fans':'crowd',x+(j-2.5)*1.26*u,
+              line-(10.9-r*2.7)*u,1.29*u,3.25*u,j/6,0,1/6,1)
+            ctx.globalAlpha=1
+          }
+        }
+        fit('glints',180+d*10*u,line-16*u,43,44,.55+.31*Math.cos(t/220),t/475)
+      }
+      index(goal?1:0,165,line-4.2*u,15);index(0,195,line-4.2*u,15)
+      const grass=line+8
+      sprite('pitchTurf',180,grass,322,52,0,zoom)
+      for(const d of [-1,1])fit('net',180+d*131,grass-15,50,38,zoom,0,d<0)
+      const x=phase<1350?mix(137,215,phase/1350):phase<2820?mix(215,143,(phase-1350)/1470):
+        mix(143,305,ease((phase-2820)/1460))
+      const hop=phase<1350?phase/1350:phase<2820?(phase-1350)/1470:clamp((phase-2820)/1460)
+      fit('kickRed'+(phase<280||Math.abs(phase-2820)<240?1:0),118+12*Math.sin(phase/880),grass-17,42,39,zoom)
+      fit('kickBlue'+(Math.abs(phase-1350)<230?1:0),237+10*Math.cos(phase/790),grass-18,39,41,zoom)
+      fit('football',x,grass-6-33*Math.sin(hop*Math.PI),15,15,zoom,phase/145)
+      if(goal)fit('glints',304,grass-19,48,46,1,phase/300)
+    }
   }
   function celebration(){
     picture('payday')
     const cut=s.scene==='reveal',t=cut?g.age:0
-    const u=Math.min(9,125/c.top),line=141,left=180-12*u
+    const zoom=c.plot?ease((t-1450)/950):0
     if(!c.plot)skyline(180,85,144)
-    else elevation(c,'after',null,left,line,u,false,true)
-    const trip=Math.max(0,t-500)%5000/5000
-    if(c.id==='train'){
-      for(const d of [-1,1])sprite('railStrip',180+16*d*u,line-u,8*u,2*u)
-      const dx=trip<.5?220*ease(trip*2):220*(ease(trip*2-1)-1)
-      for(const p of c.parts)piece(p,left+dx,line+GRADE*u,u)
-      if(t>500)for(let i=0;i<3;i++){
-        const f=(t/970+i/3)%1
-        fit('puff',180+dx+4.5*u-f*20,line-6*u-26*f,8+18*f,9+17*f,1-f)
-      }
-    }
-    if(cut&&c.id==='control-tower'){
-      fit('plane',-44+460*trip,line-2*u-16-99*ease((trip-.42)/.45),68,34,1,-.24*ease(trip*2))
-    }
-    if(cut&&c.id==='field'){
-      for(const d of [-1,1]){
-        fit('crowd',180+d*8*u,line-6.6*u,8*u,3*u)
-        fit('glints',180+d*10*u,line-14.5*u,50,48,.65+.3*Math.cos(t/220),t/475)
-      }
-      index(1,169,line-3.6*u,11);index(0,191,line-3.6*u,11)
-    }
-    if(cut&&c.id==='suspension'){
-      fit('ferry',25+310*trip,line-8,38,28,1,0,true)
-      fit('tipper',left+24*u*(1-trip),line-10*u-9,30,19)
-    }
-    if(cut&&c.id==='beacon'){
-      const reach=154*Math.sin(t/720)
-      sprite('lightRay',180+reach/2,line-26.5*u,Math.abs(reach),41,0,.78,reach<0)
-      fit('gull',-24+416*trip,36+34*trip,26,19)
-    }
-    if(cut){
+    else opening(t,zoom)
+    if(cut&&zoom<1){
       for(let i=0;i<6;i++){
         const u=(t-260-i*350)%2400/1160
         if(u<0||u>=1)continue
         const x=i%2?284+(i%3-1)*23:74+(i%3-1)*25
         const y=40+i%3*28
-        const size=90*ease(u/.55)
+        const size=90*ease(u/.55)*(1-zoom)
         fit(['fireGold','fireBlue','fireRose'][i%3],x,y,size,size,1-ease((u-.54)/.46),.24*u)
         for(let j=0;j<7;j++){
           const ang=j*6.283/7+i,r=56*u
-          fit('glints',x+Math.cos(ang)*r,y+Math.sin(ang)*r+17*u*u,11,11,Math.sin(Math.PI*u),ang+u)
+          fit('glints',x+Math.cos(ang)*r,y+Math.sin(ang)*r+17*u*u,11,11,(1-zoom)*Math.sin(Math.PI*u),ang+u)
         }
       }
     }
     // Change hand, wing and instrument poses on the beat. Feet stay planted.
     const beat=Math.floor(t/240)%12
     const pose=beat>=8?2:beat%2
-    fit('playM'+pose,180,190,108,52)
-    fit('clapD'+pose,283,172,77,81)
+    fit('playM'+pose,180,190,108,52,1-zoom)
+    fit('clapD'+pose,283,172,77,81,1-zoom)
     if(t<520)fit('scissorBeaver',94+19*Math.sin(Math.PI*t/520),174,98,86)
-    else fit('clapB'+pose,78,171,94,84,1,0,true)
+    else fit('clapB'+pose,78,171,94,84,1-zoom,0,true)
     if(t<165)fit('ribbon',180,161,210,55)
     else if(t<910){
       const split=ease((t-165)/745)
@@ -436,7 +589,10 @@ export function draw(ctx,frame){
       if(bottom<240)clipArt('soilBank',(left+end)/2,(bottom+240)/2,end-left,240-bottom,.02,.79,.96,.16)
     }
     const {old,fresh}=blueprint(s.id,'before',s)
-    for(const p of old)if(bottom-p.y*u<290)piece(p,left,bottom,u)
+    for(const p of old)if(bottom-p.y*u<290){
+      const behind=s.id==='finish'&&p.y>=GRADE
+      piece(p,left,bottom,u,behind?.26:1)
+    }
     for(const p of fresh)piece(p,left,bottom,u)
     return bottom
   }
@@ -445,6 +601,10 @@ export function draw(ctx,frame){
     button('a',37,y,18)
     product(k,62,y,28,21)
     review(308,y)
+    if(top){
+      fit('arrow',164,y,17,15,1,-Math.PI/2)
+      fit('shopFront',190,y,27,23)
+    }
     if(g.queue)fit('glints',g.queue==='b'?288:49,y,14,14)
   }
   function excavator (cx,y,travel,tilt,line) {
@@ -533,30 +693,39 @@ export function draw(ctx,frame){
   function earth(){
     const level=c.machine==='dozer',pour=c.machine==='cement',pave=c.machine==='paver'
     const {left,scale:u,truck}=PIT, w=4*u
-    const line=pave?157:level?110:c.plot?139:PIT.ground,base=siteBase(left,u,line)
-    const bottom=c.plot?line+w:base
+    const spread=c.machine==='tipper'
+    const line=pave||spread?157:level?110:s.id==='apron'?173:c.plot?139:PIT.ground,base=siteBase(left,u,line)
+    const bottom=c.plot&&pour?base-c.parts[0].y*u:base
     const col=i=>left+(i+.5)*w
     const height=i=>level?line-w*(c.target[i]-s.work[i]):line+w*s.work[i]
     const m=g.motion,driving=m?.kind==='drive',t=m?.kind==='dig'?m.elapsed:0
     const travel=driving?clamp((m.elapsed-m.turn)/MOTOR.drive):0
     const x=driving?mix(col(m.from),col(m.to),ease(travel)):col(s.x)
-    if(pave){
+    if(pave||spread){
       for(const p of c.parts)if(!s.work[p.x/UNIT])piece(p,left,base,u,.55,'wireline')
-      if(!s.work[s.x])sprite('frame',x,line-u,w+2,2*u+2)
+      if(!s.work[s.x])sprite('frame',x,line-1.5*u,w+2,3*u+2)
       const dir=driving?m.dir:s.dir
       const stroke=Math.sin(Math.PI*clamp(t/MOTOR.dig))
-      const y=line-2*u*(driving?mix(s.work[m.from],s.work[m.to],travel):t?ease(t/MOTOR.bite):s.work[s.x])
-      fit('paver',x+shake+dir*stroke*8,y-15,37,31,1,0,dir>0)
+      const done=driving?mix(s.work[m.from],s.work[m.to],travel):t?ease(t/MOTOR.bite):s.work[s.x]
+      const y=line-u*(pave?2.6-.6*done:1.2*done)
+      if(spread){
+        const tilt=ease(t/320)*(1-ease((t-510)/340))
+        fit('tipper',x+shake-dir*(11+7*tilt),y-15,44,30,1,-dir*.15*tilt,dir>0)
+        if(tilt)range(5,i=>{
+          const f=(t/280+i*.2)%1
+          fit('asphalt',x+dir*(i*4-9),y-20+19*f*f,11,8,tilt,f*2)
+        })
+      }else fit('paver',x+shake+dir*stroke*8,y-15,37,31,1,0,dir>0)
       if(t>120)fit('puff',x-dir*12,y-6,27,16,stroke)
       if(!t&&!driving&&s.work[s.x]&&!g.finish){
         const d=s.work.slice(s.x+1).includes(0)?1:-1
         fit('arrow',x+d*28,y-16,17,15,1,d>0?Math.PI:0)
       }
-      prompts('paver',true)
+      prompts(c.machine,true)
       return
     }
     if(pour){
-      for(const p of c.parts)if(p.y>=(c.plot?GRADE-UNIT:0)+s.work[p.x/UNIT]*UNIT)piece(p,left,base,u,0.38,'wireline')
+      for(const p of c.parts)if(p.y>=(c.plot?c.parts[0].y:0)+s.work[p.x/UNIT]*UNIT)piece(p,left,base,u,0.38,'wireline')
     }else{
       if(level)range(24,i=>sprite('dash',left+4.5+i*u,line,6,2))
       // Grass borders the undisturbed banks. Movable soil has no extra seam.
@@ -574,7 +743,8 @@ export function draw(ctx,frame){
     if(empty)fit('cart',truck,line-20,49,38)
     else if(pour){
       wetConcrete(s,left,bottom,u,g.pouring?g.fill:0)
-      concretePump(tx,x,line,bottom-w*(s.work[s.x]+(g.fill||0)/POUR_MS))
+      if(s.id==='apron')bank(left/2,bottom-w,left,240-bottom+w)
+      concretePump(tx,x,s.id==='apron'?bottom-w:line,bottom-w*(s.work[s.x]+(g.fill||0)/POUR_MS))
       if(elapsed<550)fit('raker',col(crew.x),bottom-crew.stage*w-11,32,22)
     }else{
       const hauled=(full&&roll<.5?LOAD:total(s.work)%LOAD)-(m?.bit&&t<MOTOR.handoff?1:0)
@@ -622,16 +792,83 @@ export function draw(ctx,frame){
     })
     button('b',43,220);fit('site',65,220,21,21)
   }
+  // The badges describe the load on this hook, including its current orientation.
+  function controls(lift){
+    const y=220,k=s.hook,loaded=!!k,reload=s.last&&remaining(s,s.last)>0
+    const [w,h]=dimensions(k,s.turn)
+    const miniature=(x,cy,mw,mh)=>{
+      if(!loaded)return fit('hook',x,cy,mw,mh)
+      const scale=Math.min(mw/w,mh/h)
+      if(k==='pier'&&!s.turn)return sprite(k,x,cy,h*scale,w*scale,-Math.PI/2)
+      const item={kind:k,w,h,turn:s.turn,x:s.x,y:0}
+      piece(item,x-(s.x+w/2)*scale,cy+h*scale/2,scale)
+    }
+    const stockIcon=x=>{
+      const item=c.sells.find(k=>remaining(s,k)>0)||'cart'
+      product(item,x,y-4,23,12)
+      fit('rack',x,y+7,32,13)
+    }
+    const blink=fx.type==='aim'&&age<155
+    const horizontal=blink&&['left','right'].includes(fx.button)
+    const vertical=blink&&!horizontal
+    const turnable=rotatable(k)
+    // A non-rotating load uses the left edge to exchange pieces.
+    if(lift||turnable||!loaded){
+      sprite('hudPlate',55,y,79,36)
+      fit(lift||turnable?'padVertical':'padDown',38,y,vertical?29:25,27)
+      if(turnable)fit('tealSpin',72,y,24,24,1,g.car?.turn*Math.PI/2||0)
+      else if(lift){
+        fit('tealDown',72,y-7,12,12,1,Math.PI)
+        fit('tealDown',72,y+7,12,12)
+      }else stockIcon(72)
+    }else{
+      sprite('hudPlate',55,y,79,36)
+      fit('tealLeft',37,y,20,18)
+      stockIcon(69)
+    }
+    sprite('hudPlate',149,y,105,36)
+    fit('padHorizontal',117,y,horizontal?28:24,27)
+    fit('tealLeft',139,y,13,13)
+    miniature(164+(horizontal?(fx.button==='left'?-3:3):0),y,26,19)
+    fit('tealRight',188,y,13,13)
+    sprite('hudPlate',245,y,83,36)
+    button('a',221,y,21)
+    if(loaded){
+      const f=ease((g.age%1500-260)/690)
+      fit('tealDown',241,y,13,14)
+      fit('seatMark',263,y+8,28,9)
+      miniature(263,y-7+10*f,23,10)
+    }else if(reload)product(s.last,258,y,33,19)
+    else stockIcon(257)
+    sprite('hudPlate',317,y,57,36)
+    button('b',306,y,17);fit('plans',328,y,23,21)
+  }
+  // Track the highest load while keeping every lower unfinished slot on screen.
+  // Only zoom out when one stack gets too far ahead to fit at normal scale.
+  function towerView(built){
+    let low=ROOF,high=GRADE
+    c.parts.forEach((p,i)=>{
+      if(built.includes(i))high=Math.max(high,p.y+p.h)
+      else low=Math.min(low,p.y)
+    })
+    const top=Math.min(ROOF,high+STOREY)
+    const u=Math.min(TOWER.scale,148/Math.max(1,top-low))
+    return {u,line:Math.max(TOWER.ground,48+(top-GRADE)*u)}
+  }
   function crane(){
     const underground=s.id==='parking',lift=s.id==='finish'
-    const view=underground?BASEMENT:TOWER,base=view.ground
-    const u=c.plot?Math.min(8,148/c.top):lift?6.75:view.scale
-    const left=c.plot?218-WIDTH*u/2:view.left,truck=c.plot?left-64:view.truck
-    const welding=g.weld,elapsed=time-welding?.at
+    const welding=g.weld,elapsed=time-welding?.at,base=TOWER.ground
     const high=s.built.reduce((max,i)=>Math.max(max,c.parts[i].y+c.parts[i].h),GRADE)
-    const camera=h=>Math.max(base,101+(h-GRADE)*u)
-    const before=welding?s.built.slice(0,-1).reduce((max,i)=>Math.max(max,c.parts[i].y+c.parts[i].h),GRADE):high
-    const line=c.plot?base:underground?base:lift?224:mix(camera(before),camera(high),welding?ease(elapsed/460):1)
+    let u=underground?8.35:lift?6.05:Math.min(8,148/c.top)
+    let line=underground?BASEMENT.ground:lift?200:base
+    if(s.id==='structure'){
+      const view=towerView(s.built)
+      const from=welding&&elapsed<460?towerView(s.built.slice(0,-1)):view
+      const t=from===view?1:ease(elapsed/460)
+      u=mix(from.u,view.u,t);line=mix(from.line,view.line,t)
+    }
+    const left=underground?BASEMENT.left:c.plot?218-WIDTH*u/2:224-WIDTH*u/2
+    const truck=underground?BASEMENT.truck:left-64
     const bottom=siteBase(left,u,line),mast=left-16,yardY=underground?line:lift?174:159-30*clamp((line-base)/93)
     const surface=Math.min(line,240)
     if(!underground){
@@ -645,8 +882,8 @@ export function draw(ctx,frame){
       product(k,x,yardY-11,Math.min(29,64/markers.length),19)
     })
     if(!s.hook&&!g.swing&&s.scene!=='yard'){
-      fit('arrow',truck-(lift?0:9),yardY-33,19,16)
-      if(!lift)fit('arrow',truck+10,yardY-33,17,15,1,-Math.PI/2)
+      fit('tealLeft',truck-(lift?0:9),yardY-33,19,16)
+      if(!lift)fit('tealDown',truck+10,yardY-33,16,15)
     }
     for(let i=0;i<c.parts.length;i++){
       if(s.built.includes(i))continue
@@ -674,7 +911,7 @@ export function draw(ctx,frame){
     if(drop&&!drop.elapsed)fit('glints',48,213,18,18)
     if(fx.type==='aim'&&age<165&&!drop){
       const angle={left:0,right:Math.PI,up:Math.PI/2,down:-Math.PI/2}[fx.button]
-      fit('arrow',center,lift?Math.max(10,liftY-h*u/2-8):29,13,11,1-age/165,angle)
+      fit('tealLeft',center,lift?Math.max(10,liftY-h*u/2-8):29,13,11,1-age/165,angle)
     }
     const spin=position.turn*Math.PI/2
     const [sw,sh]=dimensions(s.hook)
@@ -704,14 +941,14 @@ export function draw(ctx,frame){
       }
     }
     if(lift){
-      const platform=Math.min(223,liftY+(s.hook?half+12:0))
+      const platform=Math.min(202,liftY+(s.hook?half+12:0))
       const side=s.hook?Math.max(17,u*w/2):17
       for(const d of [-1,1])sprite('cable',center+d*side,platform/2,1.1,platform)
       if(side>19)sprite('trimmer',center,platform+6,side*2+2,5)
       fit('lift',center,platform,38,27)
       if(s.hook&&!travel&&!drop){
-        if(s.y<(s.hook==='crown'?ROOF:ROOF-h))fit('arrow',center+side+10,liftY-7,13,12,1,Math.PI/2)
-        if(s.y>GRADE)fit('arrow',center+side+10,liftY+7,13,12,1,-Math.PI/2)
+        if(s.y<(s.hook==='crown'?ROOF:ROOF-h))fit('tealDown',center+side+10,liftY-7,13,12,1,Math.PI)
+        if(s.y>GRADE)fit('tealDown',center+side+10,liftY+7,13,12)
       }
     }else{
       const knot=top-(s.hook?10:0)
@@ -730,17 +967,7 @@ export function draw(ctx,frame){
       if(t===1)fit('spark',x,y-6,17,17,1,elapsed/60)
     }
     if(s.scene==='yard')yard()
-    else{
-      prompts(!s.hook&&s.last&&remaining(s,s.last)?s.last:lift?'lift':'hook')
-      if(rotatable(s.hook)){
-        const quarter=s.hook==='pier'?-Math.PI/2:0
-        sprite('panel',183,225,110,26)
-        fit('arrow',151,225,14,12,1,Math.PI/2)
-        sprite(s.hook,175,225,quarter?12:26,quarter?26:12,quarter)
-        fit('arrow',198,225,14,12,1,-Math.PI/2)
-        sprite(s.hook,216,225,quarter?10:20,quarter?20:10,quarter+Math.PI/2)
-      }
-    }
+    else controls(lift)
   }
   if(s.scene==='reveal'||s.scene==='ribbon')celebration()
   else if(s.scene==='story')story()

@@ -1,9 +1,9 @@
 import { MOTOR, SWING } from './layout.js'
-import { CONTENT, PROJECTS, project, sellCount, value, surplus, rotatable, GOODS, HALF, bounds, provision, GRADE, STOREY, ROOF, LOAD, COLS, current, stageIndex, assembly,
+import { CONTENT, PROJECTS, project, sellCount, value, surplus, rotatable, GOODS, HALF, bounds, GRADE, STOREY, ROOF, LOAD, COLS, current, stageIndex, assembly,
   award, nextStep, total, dimensions, landing, match, choices, loads, remaining, volume, complete, POUR_MS } from './content.js'
 
-export const VERSION='0.5.0'
-export const SAVE_VERSION=5
+export const VERSION='0.7.2'
+export const SAVE_VERSION=7
 const zeros=()=>Array(COLS).fill(0)
 export function startStep(c,bank=0,spent=0) {
   return {v:SAVE_VERSION,id:c.id,scene:'overview',back:'shop',beat:0,dir:1,coins:bank+c.fee,bank,spent,
@@ -11,57 +11,11 @@ export function startStep(c,bank=0,spent=0) {
     y:GRADE,hook:null,turn:0,built:[],last:null,visits:0,moves:0,buys:0,review:false,shopIndex:0}
 }
 export const newSave=()=>({...startStep(CONTENT[0]),scene:'town',jobs:{},completed:[],focus:0})
-// Earlier prototypes had five columns, different beam lengths and two separate parking screens.
-// Carry completed jobs, paid equipment and the fraction already built into the new footprint.
-function upgrade(raw,c) {
-  const s=startStep(c,raw.bank||0,raw.spent||0)
-  if(raw.v===3){
-    if(c.stage<3)return {...raw,v:SAVE_VERSION}
-    // Rebuild an equivalent amount of the new geometry. Keep earlier purchases
-    // of later materials, including spare glass paid for during the steel job.
-    const old={parking:14,structure:36,finish:8}[c.id]
-    const paid=raw.scene==='payday'||raw.scene==='reveal'
-    const active=paid||['site','yard'].includes(raw.scene)||raw.back==='site'
-    const amount=paid?c.parts.length:Math.ceil((raw.built?.length||0)/old*c.parts.length)
-    s.built=c.parts.slice(0,amount).map((_,i)=>i)
-    s.scene=paid?(raw.scene==='reveal'?'ribbon':'payday'):active?'site':raw.scene
-    if(active)Object.assign(s.stock,provision(c))
-    for(const k of c.sells)if(!active||!c.order[k])s.stock[k]=raw.stock?.[k]||0
-    s.coins=paid?s.bank+award(s):raw.coins+(active?0:c.fee-({parking:20,structure:40,finish:20}[c.id]))
-    if(!active&&s.stock.steel){
-      // Return old two-beam packs at the old price before changing pack size.
-      s.coins+=s.stock.steel;s.spent=Math.max(0,s.spent-s.stock.steel);s.stock.steel=0
-    }
-    return s
-  }
-  if(raw.scene==='payday') {
-    s.scene='payday';s.coins=s.bank+award(s)
-    s.built=c.stage>=3?c.parts.map((_,i)=>i):[]
-    s.work=c.stage<3?[...c.target]:zeros()
-    return s
-  }
-  if(['story','overview'].includes(raw.scene))return {...s,scene:raw.scene,beat:raw.beat||0}
-  if(!raw.stock || !Array.isArray(raw.work)) return s
-  const active=['site','yard'].includes(raw.scene)||raw.back==='site'
-  s.scene=active?'site':'plan'
-  if(active) {
-    Object.assign(s.stock,provision(c))
-    s.coins=(raw.bank||0)+(raw.coins||0)
-    if(c.stage===3) {
-      const progress=((raw.floor||0)*5+raw.built.length)/10
-      s.built=c.parts.slice(0,Math.ceil(progress*c.parts.length)).map((_,i)=>i)
-    } else {
-      const previous=c.id==='level'?[1,2,0,1,1]:Array(5).fill(c.id==='dig'?4:2)
-      s.work=c.target.map((n,i)=>Math.min(n,Math.ceil(n*(raw.work[i]||0)/(previous[i]||1))))
-      s.x=Math.min(raw.x||0,COLS-1)
-    }
-  }
-  return s
-}
+// The stages were reordered in 0.7, so contracts from any earlier version start over
+// with a fresh town. From save version 7 on, progress must be carried forward.
 export function repair(raw) {
   const c=current(raw)
-  if(!c)return newSave()
-  if((raw.v||1)<4)return upgrade(raw,c)
+  if(!c||!(raw.v>=7))return newSave()
   if(!['town','story','overview','shop','site','yard','plan','payday','ribbon','reveal'].includes(raw.scene) ||
     !Array.isArray(raw.work)||raw.work.length!==COLS||!Array.isArray(raw.partial)||raw.partial.length!==COLS||
     !Array.isArray(raw.built)||raw.built.some(i=>!c.parts[i])||!raw.stock||
@@ -102,7 +56,7 @@ export function createRules(kit) {
     kit.fence()
     g={car:target(s),returning:0,row:['town','payday'].includes(s.scene)?null:s.id,ended:s.scene==='reveal',cursor:0,
       idle:0,age:0,motion:null,queue:null,shake:-500,repeat:null,fx:null,drop:null,pouring:false,
-      finish:0,hint:null,cart:false,refund:-1,weld:null}
+      finish:0,hint:null,tab:-1,cart:false,refund:-1,weld:null}
     if(s.scene==='yard') g.cursor=Math.max(0,choices(s).indexOf(s.last))
     if(s.scene==='town') g.cursor=s.focus||0
     if(s.scene==='overview') g.cursor=stageIndex(s)
@@ -133,14 +87,14 @@ export function createRules(kit) {
   function choose(b,d){
     const {jobs={},completed=[]}=save(),i=g.cursor,n=PROJECTS.length
     if(b==='b')return kit.title()
-    if(b!=='a'){g.cursor=(i+(d||(b==='up'?-3:3))+n)%n;kit.sound('paper');return}
+    if(b!=='a'){g.cursor=(i+(d||(b==='up'?-3:3))+n)%n;return}
     const kept={...jobs};delete kept[i]
     const job=jobs[i]||{...startStep(PROJECTS[i].steps[0]),scene:'story'}
     replace({...job,jobs:kept,completed,focus:i})
   }
-  function plans(){
+  function plans(fromTabs=false){
     const before=save().scene, cursor=g.cursor, cart=g.cart
-    if(open('plan',s=>{s.back=before;s.review=true;s.shopIndex=cursor;s.cart=cart;s.refund=g.refund}))kit.sound('paper')
+    if(open('plan',s=>{s.back=before;s.review=true;s.shopIndex=cursor;s.cart=cart;s.refund=g.refund;s.shopTab=g.tab;s.fromTabs=fromTabs}))kit.sound('paper')
   }
   function checkout(){
     const s=save(),c=current(s)
@@ -162,25 +116,51 @@ export function createRules(kit) {
   function shop(b,d){
     if(b==='b')return plans()
     const s=save(),list=current(s).sells
+    const tab=i=>{g.tab=i;g.cart=i===2;g.refund=-1}
+    const shelf=()=>{tab(-1);g.cart=false}
+    const occupied=list.map((_,i)=>i).filter(i=>sellCount(s,list[i]))
+    const cart=i=>{g.tab=-1;g.cart=true;g.refund=i}
+    const nearest=items=>items.reduce((a,i)=>Math.abs(i-g.cursor)<Math.abs(a-g.cursor)?i:a)
+
+    if(g.tab>=0){
+      if(d){tab((g.tab+d+3)%3);return}
+      if(b==='a'){
+        if(g.tab===1)return plans(true)
+        if(g.tab===2)return checkout()
+        return shelf()
+      }
+      if(g.tab===2&&occupied.length)return cart(b==='up'?occupied.at(-1):occupied[0])
+      if(b==='down'){g.cursor=0;return shelf()}
+      return reject(b)
+    }
     if(d){
-      if((d>0)===g.cart)return reject(b)
-      g.cart=d>0;g.refund=-1;return
+      if(d>0){
+        if(!g.cart&&occupied.length)return cart(nearest(occupied))
+        return tab(2)
+      }
+      if(g.cart)return shelf()
+      return tab(0)
     }
     if(b==='a'){
       if(!g.cart)return trade(list[g.cursor],true)
-      if(g.refund<0)return checkout()
       const k=list[g.refund]
       trade(k,false)
-      if(!sellCount(save(),k))g.refund=-1
+      if(!sellCount(save(),k)){
+        const others=occupied.filter(i=>i!==g.refund)
+        if(!others.length)return shelf()
+        cart(others.find(i=>i>g.refund)??others.at(-1))
+      }
       return
     }
     const delta=b==='down'?1:-1
-    if(!g.cart)g.cursor=(g.cursor+list.length+delta)%list.length
-    else {
-      const occupied=list.map((_,i)=>i).filter(i=>sellCount(s,list[i]))
-      if(!occupied.length)return reject(b)
-      occupied.push(-1)
-      g.refund=occupied[(occupied.indexOf(g.refund)+occupied.length+delta)%occupied.length]
+    if(!g.cart){
+      const target=g.cursor+delta
+      if(target<0||target===list.length)return tab(0)
+      g.cursor=target
+    }else{
+      const item=occupied[occupied.indexOf(g.refund)+delta]
+      if(item===undefined)return tab(2)
+      cart(item)
     }
   }
   function yard(b,d){
@@ -233,7 +213,9 @@ export function createRules(kit) {
     }
     if(b==='a'){
       if(!s.hook){
-        if(!s.last||!remaining(s,s.last))return reject(b,'toot')
+        if(!s.last||!remaining(s,s.last)){
+          g.swing=1;g.repeat=null;kit.sound('whirr');return
+        }
         const [w]=dimensions(s.last)
         if(write(t=>{t.hook=t.last;t.turn=0;t.x=Math.min(t.x,right-w)})){
           effect('reload');kit.sound('whirr')
@@ -284,7 +266,8 @@ export function createRules(kit) {
       kit.sound('drive')
       return
     }
-    if (b!=='a' && c.machine==='paver') return reject(b)
+    if(b==='down')return open('shop')
+    if (b!=='a' && ['paver','tipper'].includes(c.machine)) return reject(b)
     if (b!=='a') { effect(b); kit.sound('drive'); return }
     if (!loads(s)) return open('shop')
     if (s.work[s.x]>=c.target[s.x]) return reject(b,'clonk')
@@ -315,7 +298,7 @@ export function createRules(kit) {
     g.idle=0;g.hint=null
     if(g.swing||g.drop||g.finish||g.pouring)return reject(b)
     if(g.motion){
-      if(!d&&b!=='a'&&b!=='b'||g.queue&&b!=='b')return reject(b)
+      if(!d&&!['a','b','down'].includes(b)||g.queue&&b!=='b')return reject(b)
       g.queue=b;return
     }
     if(s.scene==='town')return choose(b,d)
@@ -356,10 +339,16 @@ export function createRules(kit) {
       else if(b==='b')town()
       else reject(b)
     }else if(s.scene==='plan'){
+      if(s.review&&s.fromTabs&&d){
+        if(open('shop')){g.cursor=s.shopIndex;g.tab=d<0?0:2;g.cart=d>0}
+        return
+      }
       if(s.review&&b==='left')return town()
+      if(s.review&&b==='up')return open('shop',t=>{t.hook=null;t.turn=0})
+      if(s.review&&b==='right'&&s.back==='shop')return checkout()
       if(b!=='a'&&b!=='b')return reject(b,'paper')
       if(!s.review&&b==='b')open('overview')
-      else if(open(s.back)&&s.review){g.cursor=s.shopIndex;g.cart=!!s.cart;g.refund=s.refund??-1}
+      else if(open(s.back)&&s.review){g.cursor=s.shopIndex;g.cart=!!s.cart;g.refund=s.refund??-1;g.tab=s.shopTab??-1}
       kit.sound('paper')
     }else if(s.scene==='shop')shop(b,d)
     else if(s.scene==='yard')yard(b,d)
@@ -387,7 +376,16 @@ export function createRules(kit) {
     const s=save()
     g.age+=ms; g.idle+=ms
     if(s.scene==='reveal'){
-      for(const t of [550,1290,2000,2930])if(g.age-ms<t&&g.age>=t)kit.sound('burst')
+      const cue=(at,sound)=>{if(g.age-ms<at&&g.age>=at)kit.sound(sound)}
+      for(const t of [550,1290,2000,2930])cue(t,'burst')
+      if(s.id==='field'){
+        const start=3750+Math.floor(Math.max(0,g.age-3750)/6500)*6500
+        for(const kick of [0,1350,2820])cue(start+kick,'clonk')
+        cue(start+4280,'cheer')
+      }
+      if(s.id==='train')cue(4650+Math.floor(Math.max(0,g.age-4650)/6000)*6000,'toot')
+      if(s.id==='beacon')cue(5800+Math.floor(Math.max(0,g.age-5800)/8500)*8500,'toot')
+      if(s.id==='control-tower')cue(3900+Math.floor(Math.max(0,g.age-3900)/6200)*6200,'whirr')
       return
     }
     if(s.scene==='ribbon')return

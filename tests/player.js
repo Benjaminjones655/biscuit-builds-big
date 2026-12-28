@@ -9,10 +9,15 @@ export function next({screen,paused,ended,save:s,play:g}){
   if(s.scene==='town'||s.scene==='story'||s.scene==='plan'||s.scene==='payday'||s.scene==='ribbon')return 'a'
   if(s.scene==='shop'){
     const extra=c.sells.find(k=>need(s,k)<=-GOODS[k].pack&&remaining(s,k)>=GOODS[k].pack)
-    if(extra)return !g.cart?'right':c.sells[g.refund]===extra?'a':'down'
     const item=c.sells.find(k=>need(s,k)>0)
-    if(!item)return !g.cart?'right':g.refund>=0?'down':'a'
-    return g.cart?'left':c.sells[g.cursor]===item?'a':'down'
+    if(g.tab>=0){
+      const target=extra||!item?2:0
+      if(g.tab!==target)return g.tab<target?'right':'left'
+      return extra?'down':'a'
+    }
+    if(extra)return !g.cart?'right':c.sells[g.refund]===extra?'a':'down'
+    if(!item)return 'right'
+    return g.cart?'left':c.sells[g.cursor]===item?'a':g.cursor<c.sells.indexOf(item)?'down':'up'
   }
   if(!assembly(s)){
     if(!loads(s))return 'a'

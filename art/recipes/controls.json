@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, bright turquoise details, smooth high resolution cel shading. No text, nothing scary. Nine clean, extremely readable game HUD icons. Use the reference button art ONLY for shading. Color palette EXCLUSIVELY dark navy, ice blue, turquoise, bright cyan and white, no orange, yellow or red. ROW 1: (1) ONE classic PLUS shaped game console D-pad, four square arms. Top AND bottom arms highlighted in glowing cyan with white up and down triangular arrows, left and right arms INACTIVE dark navy blue. (2) Same one D-pad with ONLY left AND right arms highlighted in bright cyan, white left and right arrowheads, top and bottom arms INACTIVE dark navy. (3) A thick single almost full circle clockwise rotation arrow in turquoise cyan with white outline then dark navy outline, no other object. ROW 2: three separate large bold turquoise arrow icons, same design, white outlines then dark navy outlines. (1) single flat straight arrow pointing LEFT, (2) single flat straight arrow pointing RIGHT, (3) single arrow pointing DOWN. ROW 3: (1) A very shallow U shaped glowing turquoise landing slot, wide and short, flat horizontal base and very short raised edges either side (2) EMPTY dark midnight navy blue rectangular button panel, aspect ratio 3.2:1 with rounded corners, thin turquoise rim with white highlights, absolutely blank, no decorations or lines inside, suitable for game controls (3) Same one classic plus shaped D-pad as row 1 with ONLY bottom arm highlighted in cyan with white down arrowhead, other arms inactive dark navy. No gamepads, only D pad icons, no text, letters, hands or numbers. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/action.png",
+    "art/web/back.png",
+    "art/web/steel.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "controls.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "padVertical",
+    "padHorizontal",
+    "tealSpin",
+    "tealLeft",
+    "tealRight",
+    "tealDown",
+    "seatMark",
+    "hudPlate",
+    "padDown"
+  ],
+  "height": {
+    "padVertical": 80,
+    "padHorizontal": 80,
+    "tealSpin": 69,
+    "tealLeft": 49,
+    "tealRight": 49,
+    "tealDown": 55,
+    "seatMark": 30,
+    "hudPlate": 80,
+    "padDown": 80
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "padVertical",
+    "padHorizontal",
+    "tealSpin",
+    "tealLeft",
+    "tealRight",
+    "tealDown",
+    "seatMark",
+    "hudPlate",
+    "padDown"
+  ],
+  "min_area": 90
+}

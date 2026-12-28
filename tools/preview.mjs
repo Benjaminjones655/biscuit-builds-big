@@ -56,7 +56,12 @@ boot({win,id:'biscuit-builds-big-preview',create})
 </script></html>`
 writeFileSync(new URL('../Biscuit Builds Big.html',root),html)
 mkdirSync(new URL('playtest/',root),{recursive:true})
-for (const [word,title] of Object.entries({trial:'Start',airport:'Airport',stadium:'Stadium',railway:'Railway',bridge:'Bridge',lighthouse:'Lighthouse',level:'Level',dig:'Dig',pour:'Pour',parking:'Parking',crane:'Crane',structure:'Structure',finish:'Finishes',ribbon:'Ribbon'})) {
+for (const [word,title] of Object.entries({trial:'Start',
+  'airport-opening':'Airport Opening','stadium-opening':'Stadium Opening','railway-opening':'Railway Opening',
+  'bridge-opening':'Bridge Opening','lighthouse-opening':'Lighthouse Opening',
+  'asphalt-bed':'Asphalt',runway:'Runway',hangar:'Hangar',terraces:'Terraces','depot-frame':'Station Frame',
+  pylons:'Pylons',suspenders:'Suspenders','light-frame':'Lighthouse Frame',
+  airport:'Airport',stadium:'Stadium',railway:'Railway',bridge:'Bridge',lighthouse:'Lighthouse',level:'Level',dig:'Dig',pour:'Pour',parking:'Parking',crane:'Crane',structure:'Structure',finish:'Finishes',ribbon:'Ribbon'})) {
   const url='../../Biscuit%20Builds%20Big.html'+(word==='trial'?'?trial':'#'+word)
   writeFileSync(new URL('playtest/'+title+'.html',root),
     '<!doctype html><meta charset="utf-8"><title>Biscuit Builds Big</title><meta http-equiv="refresh" content="0;url='+url+'">')

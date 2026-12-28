@@ -9,9 +9,9 @@ function site(c) {
   return s
 }
 const parking=CONTENT.find(c=>c.id==='parking')
-const done=()=>{
-  const s=site(PROJECTS[0].steps.at(-1))
-  return {...s,scene:'reveal',bank:s.coins,coins:s.coins+award(s),built:PROJECTS[0].steps.at(-1).parts.map((_,i)=>i)}
+const done=(plot=PROJECTS[0])=>{
+  const s=site(plot.steps.at(-1))
+  return {...s,scene:'reveal',bank:s.coins,coins:s.coins+award(s),built:plot.steps.at(-1).parts.map((_,i)=>i)}
 }
 export const PASSWORDS={
   start:newSave,
@@ -19,5 +19,6 @@ export const PASSWORDS={
   ...Object.fromEntries(CONTENT.map(c=>[c.id,()=>site(c)])),
   shop:()=>({...startStep(parking),scene:'shop'}),
   crane:()=>({...site(parking),hook:'steel',x:10,built:[0,3,4,5],last:'steel'}),
-  ribbon:()=>({...done(),scene:'ribbon'}),done
+  ...Object.fromEntries(PROJECTS.slice(1).map(p=>[p.id+'-opening',()=>({...done(p),scene:'ribbon'})])),
+  ribbon:()=>({...done(),scene:'ribbon'}),done:()=>done()
 }

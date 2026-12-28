@@ -55,7 +55,7 @@
     "kit/shell/src/shell.js": "9718ccee7723af8dcab69a2ffde3b7cc09066754c205db63d06cf702e132863d",
     "kit/tests/art.test.js": "13dad9a135c29efa89b09d6eafc774a0f1a181877a9e45944e6d158ed7ae6d98",
     "kit/tests/content.test.js": "a2a9b1a4c36e48a707206a6258507f44e51fa0492b2ce1ab9fda8248bafb41f5",
-    "kit/tests/contract.test.js": "0647448df3b0774ca4ec57258446e27feaa3764b5788c91cd855654038a96c8a",
+    "kit/tests/contract.test.js": "9e4015c02f593cc2bd0207aaaa2f181c85d0675570bcee38213c44c7eea5f584",
     "kit/tests/drift.test.js": "597f2411892d5640feb9db0890b85352d708491154fa1a36fbf73384293600ed",
     "kit/tests/hints.test.js": "1a9a0416af9a50c3a79680de86998cee6816ec28ca560949cd2f3ed607d0ca0a",
     "kit/tests/host.test.js": "3bb2d85c48d4cb1ac3aca1c5abcf8691d82fbdd21c3973da0684deab33cb4e97",

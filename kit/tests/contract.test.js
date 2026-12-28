@@ -258,7 +258,9 @@ test('there is a saved game from every older save version, and each one loads an
     tap(game, 'a')
     assert.equal(game.state.save.v, G.SAVE_VERSION, `${name} comes up as today's version`)
     const fresh = make().game; tap(fresh, 'a')
-    assert.notDeepEqual(game.state.save, fresh.state.save, `${name} must hold some progress, and the loader must keep it`)
+    // Biscuit Builds Big only: the owner chose to restart every save older than version 7. Later versions must keep progress.
+    if (v < 7) assert.deepEqual(game.state.save, fresh.state.save, `${name} must start over`)
+    else assert.notDeepEqual(game.state.save, fresh.state.save, `${name} must hold some progress, and the loader must keep it`)
     const again = make({ saves: memoryStore({ save: game.state.save }) }).game; tap(again, 'a')
     assert.deepEqual(again.state.save, game.state.save, `${name}: loading the upgraded save again changes nothing`)
     drive(game, next)

@@ -34,8 +34,18 @@ A beam pack costs five coins. Other purchases cost two. Bays and braces come in 
 
 [Controls and jumps](README.md) · [Verification and remaining work](HANDOFF.md)
 
-## Six projects · 0.5
+## Six projects
 
-The town lets the player choose any plot and store unfinished work per site. Each project has its own request, stage progression and opening ceremony. Each stage derives diagrams, inventory requirements and live placements from one set of pieces. All sites use the six-block grid and half-block crane. The [project guide](README.md#choose-a-project) lists the four stages of each new project. The [comparison sheet](art/town-projects.png) shows their last orders, worksites and openings. The airport launches a plane, spectators fill the bleachers, the train departs, traffic crosses the bridge above a boat and the lighthouse beam sweeps the water.
+The town lets the player choose any plot and store unfinished work per site. Each project has its own request, stage progression and opening ceremony. Each stage derives diagrams, inventory requirements and live placements from one set of pieces. All sites use the six-block grid and half-block crane. The [project guide](README.md#choose-a-project) lists the five stages of the airport, stadium, bridge and lighthouse and the six stages of the railway. The [comparison sheet](art/town-projects.png) shows their last orders, worksites and openings. The airport launches a plane, spectators fill the bleachers, the train departs, traffic crosses the bridge above a boat and the lighthouse beam sweeps the water.
 
 Window proportions stay consistent in all menus. Partial material packs can be sold back for the value of the actual pieces. Final payday offers a sale of remaining stock. Grounded poses show applause, cheering, tipping a hat and playing instruments after the cut.
+
+## Construction revision · 0.6
+
+Each contract has a ground or water preparation stage, structural work and a finish. The runway has a delivery pass followed by compaction. The airport terminal, soccer stands, station pair and lighthouse each have steel structures. The bridge has three-piece towers and separate main cables, vertical hangers and deck. Overlays replace or dress their support layers in the shared elevation. B opens the live plan, Down opens the shop from a civil machine, and three illustrated tabs connect the store, plans and site. Rotation is demonstrated on the crane. Openings show each finished project in use.
+
+## Crane and shop controls · 0.7
+
+The highlighted D-pad and silver arrows show rotation and sideways movement. A miniature load drops beside the red A button. On the lift, vertical travel replaces rotation. In the shop, Right goes to a refundable cart item, A removes one pack and Right from the cart selects Build. If nothing is refundable, Right goes straight to Build.
+
+Each stack needs its own supporting pieces. Unrelated stacks can advance independently. The view keeps the lowest unfinished work in sight and fades the framing behind new finishes.

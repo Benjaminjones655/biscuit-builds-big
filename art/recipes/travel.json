@@ -1,0 +1,49 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. No text, nothing scary. Row 1: three full body frames of SAME one friendly tan squirrel train passenger wearing green coat and carrying red suitcase, side view facing RIGHT. First standing, second walking with left foot forward, third right foot forward. Row 2: 1 small glossy blue car in exact side view facing right, blue windows NO passengers, black tires; 2 different bright yellow car in exact side view facing right with empty blue windows; 3 icon of small cheerful wood shop with bold red white stripe awning, open wooden front counter with a crate of supplies. Row 3: 1 ONE large round golden clockwise curved arrow icon outlined in dark cocoa, tracing most of a circle with open center; 2 horizontal layer of brown and gray railroad gravel several rocks deep, flat bottom and top, a rectangular tile THREE TIMES wider than tall; 3 horizontal low wide rough mound of fresh black asphalt with pebbly uneven surface, tiny white steam wisps and flat bottom. No people except top row. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/tipper.png",
+    "art/web/station.png",
+    "art/web/hero.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "travel.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "board0",
+    "board1",
+    "board2",
+    "townAuto",
+    "sunAuto",
+    "shopFront",
+    "spinArrow",
+    "rockBed",
+    "asphalt"
+  ],
+  "height": {
+    "board0": 76,
+    "board1": 76,
+    "board2": 76,
+    "townAuto": 50,
+    "sunAuto": 50,
+    "shopFront": 85,
+    "spinArrow": 56,
+    "rockBed": 48,
+    "asphalt": 48
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "board0",
+    "board1",
+    "board2",
+    "townAuto",
+    "sunAuto",
+    "shopFront",
+    "spinArrow",
+    "rockBed",
+    "asphalt"
+  ],
+  "min_area": 90
+}

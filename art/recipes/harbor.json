@@ -1,0 +1,50 @@
+{
+  "prompt": "Produce a single square professional sprite sheet for a 2D game, perfectly spaced REGULAR 3 by 3 grid of nine isolated sprites on one flat solid key-color MAGENTA #ff00ff background, no grid lines. The attached images are style references. Chunky 16-bit pixel art for a young children’s game. Sunny, round, toy-like machines and friendly animals, clean dark chocolate outlines, limited bright palette, warm golden details, smooth high resolution cel shading. No text, nothing scary. Parts for building a red suspension bridge. Row 1: 1 one thin red curved steel cable forming a very shallow smile shape with endpoints at same height, no vertical strings, NO hangers, no road, just the red curve; 2 just a single red cable slanting from bottom left corner to top right corner in slight curve, NO wires, no deck; 3 one pair of parallel vertical straight thin red suspender wires, equal vertical length, with brass end caps. Row 2: three separate rectangular red painted steel post segments of the same width and height for stacking. (1) square lower red tower segment with silver stone plinth and flat top (2) middle red steel tower segment with rivets and flat ends (3) upper red steel tower segment with round gold finial at top. Row 3: 1 long horizontal rectangular gray concrete foundation block; 2 complete rectangular night seascape scenery tile filled with deep navy night sky, crescent moon at TOP LEFT ONLY, stars, midnight blue silhouette hills on horizon at bottom, no buildings or ships. 3 bright glowing golden Fresnel lamp bulb in small brass holder. Center every sprite in the exact center of its own ninth of the canvas, generous clear magenta margin on all sides. No shadows on background, no scenery, no captions, no labels or additional items. Never crop a sprite.",
+  "refs": [
+    "art/web/bridgePost.png",
+    "art/web/cableSpan.png",
+    "art/web/light.png",
+    "art/web/pier.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "harbor.png",
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "mainLine",
+    "sideLine",
+    "sling",
+    "pylonFoot",
+    "pylonCore",
+    "pylonTop",
+    "stoneBase",
+    "nightBay",
+    "lampBulb"
+  ],
+  "height": {
+    "mainLine": 62,
+    "sideLine": 97,
+    "sling": 115,
+    "pylonFoot": 87,
+    "pylonCore": 98,
+    "pylonTop": 98,
+    "stoneBase": 77,
+    "nightBay": 162,
+    "lampBulb": 97
+  },
+  "tol": 118,
+  "hole_area": 16,
+  "filter": "area",
+  "flat": [
+    "mainLine",
+    "sideLine",
+    "sling",
+    "pylonFoot",
+    "pylonCore",
+    "pylonTop",
+    "stoneBase",
+    "nightBay",
+    "lampBulb"
+  ],
+  "min_area": 90
+}
